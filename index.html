@@ -1294,11 +1294,10 @@ const logic={numbers,digital,phrases,matches,all:()=>Array.from({length:24},(_,h
 let current=null,mode='write',locked=false,good=0,answered=0,feedback='';const main=document.querySelector('main.main'),nav=document.getElementById('nav');
 if(nav&&!nav.querySelector('[data-page="hora"]')){const b=document.createElement('button');b.type='button';b.dataset.page='hora';b.textContent=(L[localStorage.getItem('suomi15_lang')||'es']||L.es).nav;b.onclick=()=>window.show('hora');nav.appendChild(b)}
 if(main&&!document.getElementById('hora')){const s=document.createElement('section');s.className='page';s.id='hora';main.appendChild(s)}
-const lang=()=>{const l=localStorage.getItem('suomi15_lang')||'es';return L[l]?l:'es'},t=()=>L[lang()];
+const lang=()=>{const selected=document.getElementById('uilang')?.value;const stored=localStorage.getItem('suomi15_lang');const l=selected||stored||'es';return Object.prototype.hasOwnProperty.call(L,l)?l:'es'},t=()=>L[lang()];
 const shown=h=>String(h).padStart(2,'0');
 function pick(){let a=logic.all(),x;do{x=a[Math.floor(Math.random()*a.length)]}while(current&&x.hour===current.hour&&x.minute===current.minute);return x}
-function guide(l){const rows=[['kello on tasan neljä','4:00',l==='es'?'en punto':l==='en'?'exactly':'genau'],['viisi yli neljä','4:05',l==='es'?'cinco pasadas las cuatro':l==='en'?'five past four':'fünf nach vier'],['vartin yli neljä','4:15',l==='es'?'cuarto pasado':l==='en'?'quarter past':'Viertel nach'],['kaksikymmentä yli neljä','4:20',l==='es'?'veinte pasadas':l==='en'?'twenty past':'zwanzig nach'],['puoli viisi','4:30',l==='es'?'cuatro y media':l==='en'?'half past four':'halb fünf'],['kahtakymmentä vaille viisi','4:40',l==='es'?'veinte para las cinco':l==='en'?'twenty to five':'zwanzig vor fünf'],['varttia vaille viisi','4:45',l==='es'?'cuatro menos cuarto':l==='en'?'quarter to five':'Viertel vor fünf'],['kymmentä vaille viisi','4:50',l==='es'?'diez para las cinco':l==='en'?'ten to five':'zehn vor fünf'],['viisi vaille viisi','4:55',l==='es'?'cinco para las cinco':l==='en'?'five to five':'fünf vor fünf']];return '<div class="tablewrap"><table class="table"><thead><tr><th>'+t().finnish+'</th><th>'+t().digital+'</th><th>'+t().meaning+'</th></tr></thead><tbody>'+rows.map(r=>'<tr><td lang="fi">'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')+'</tbody></table></div>'}
-function render(){const s=document.getElementById('hora');if(!s)return;const l=t(),input=document.getElementById('clockAnswer')?.value||'';s.innerHTML='<p class="intro">'+l.intro+'</p><div class="controls"><label class="sub" for="clockMode">'+l.mode+'</label><select id="clockMode" class="select"><option value="write">'+l.write+'</option><option value="digital">'+l.read+'</option></select><button class="btn" onclick="newClock()">'+l.new+'</button></div><div class="quiz"><div class="progress"><span style="width:'+(answered?((answered%10)||10)*10:0)+'%"></span></div><div class="card"><div class="head"><h3>'+(mode==='write'?l.writePrompt:l.readPrompt)+'</h3><span class="sub">'+l.score+': '+good+' / '+answered+'</span></div><div class="prompt">'+(current?(mode==='write'?current.digital:current.phrases[0]):l.prompt)+'</div><div class="sub">'+(mode==='digital'?l.format:'')+'</div><div class="controls" style="margin-top:14px"><input id="clockAnswer" class="search" placeholder="'+l.answer+'" value="'+input.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" autocomplete="off"><button class="btn primary" onclick="checkClock()">'+l.check+'</button></div><div class="feedback">'+feedback+'</div></div></div><details class="card" open style="margin-top:16px"><summary style="font-weight:700;cursor:pointer">'+l.guide+'</summary>'+guide(lang())+'</details><p class="sub" style="margin-top:10px">'+l.tip+' · '+logic.all().length+' '+l.times+'.</p>';
+function guide(l){const meanings={es:['las cuatro en punto','las cuatro y cinco','las cuatro y cuarto','las cuatro y veinte','las cuatro y media','las cinco menos veinte','las cinco menos cuarto','las cinco menos diez','las cinco menos cinco'],en:["four o'clock exactly",'five past four','quarter past four','twenty past four','half past four','twenty to five','quarter to five','ten to five','five to five'],de:['genau vier Uhr','fünf nach vier','Viertel nach vier','zwanzig nach vier','halb fünf','zwanzig vor fünf','Viertel vor fünf','zehn vor fünf','fünf vor fünf']};const expressions=[['kello on tasan neljä','4:00'],['viisi yli neljä','4:05'],['vartin yli neljä','4:15'],['kaksikymmentä yli neljä','4:20'],['puoli viisi','4:30'],['kahtakymmentä vaille viisi','4:40'],['varttia vaille viisi','4:45'],['kymmentä vaille viisi','4:50'],['viisi vaille viisi','4:55']];const locale=Object.prototype.hasOwnProperty.call(meanings,l)?l:'es';return '<div class="tablewrap"><table class="table"><thead><tr><th>'+t().finnish+'</th><th>'+t().digital+'</th><th>'+t().meaning+'</th></tr></thead><tbody>'+expressions.map((r,i)=>'<tr><td lang="fi">'+r[0]+'</td><td>'+r[1]+'</td><td>'+meanings[locale][i]+'</td></tr>').join('')+'</tbody></table></div>'}function render(){const s=document.getElementById('hora');if(!s)return;const l=t(),input=document.getElementById('clockAnswer')?.value||'';s.innerHTML='<p class="intro">'+l.intro+'</p><div class="controls"><label class="sub" for="clockMode">'+l.mode+'</label><select id="clockMode" class="select"><option value="write">'+l.write+'</option><option value="digital">'+l.read+'</option></select><button class="btn" onclick="newClock()">'+l.new+'</button></div><div class="quiz"><div class="progress"><span style="width:'+(answered?((answered%10)||10)*10:0)+'%"></span></div><div class="card"><div class="head"><h3>'+(mode==='write'?l.writePrompt:l.readPrompt)+'</h3><span class="sub">'+l.score+': '+good+' / '+answered+'</span></div><div class="prompt">'+(current?(mode==='write'?current.digital:current.phrases[0]):l.prompt)+'</div><div class="sub">'+(mode==='digital'?l.format:'')+'</div><div class="controls" style="margin-top:14px"><input id="clockAnswer" class="search" placeholder="'+l.answer+'" value="'+input.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" autocomplete="off"><button class="btn primary" onclick="checkClock()">'+l.check+'</button></div><div class="feedback">'+feedback+'</div></div></div><details class="card" open style="margin-top:16px"><summary style="font-weight:700;cursor:pointer">'+l.guide+'</summary>'+guide(lang())+'</details><p class="sub" style="margin-top:10px">'+l.tip+' · '+logic.all().length+' '+l.times+'.</p>';
 const sel=document.getElementById('clockMode');sel.value=mode;sel.onchange=()=>{mode=sel.value;feedback='';render()}}
 function newClock(){current=pick();locked=false;feedback='';render();document.getElementById('clockAnswer')?.focus()}
 function checkClock(){const answer=document.getElementById('clockAnswer')?.value.trim()||'';if(!current||locked||!answer)return;locked=true;const ok=logic.matches(current.hour,current.minute,mode,answer),expected=mode==='write'?current.phrases[0]:current.digital;answered++;if(ok)good++;feedback='<span class="'+(ok?'ok':'no')+'">'+(ok?t().correct:t().wrong)+' <b lang="fi">'+expected+'</b></span>';const prompt=mode==='write'?t().writePrompt+': '+current.digital:t().readPrompt+': '+current.phrases[0];S.answers=(Number(S.answers)||0)+1;if(ok){S.correct=(Number(S.correct)||0)+1;S.wrong=(S.wrong||[]).filter(w=>w.p!==prompt)}else if(!(S.wrong||[]).some(w=>w.p===prompt))S.wrong.push({type:'question',p:prompt,c:expected,a:answer,studyType:'hora'});if(window.updateScore)window.updateScore('Hora',ok?1:0,1,9);else if(window.save)window.save();render()}
@@ -1307,5 +1306,465 @@ const oldSet=window.setLanguage;if(oldSet&&!oldSet.__clockFix){const set=functio
 const oldShow=window.show;if(oldShow&&!oldShow.__clockFix){const show=function(id){const r=oldShow.apply(this,arguments);if(id==='hora'){const b=nav?.querySelector('[data-page="hora"]');if(b){nav.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('on',x===b));b.textContent=t().nav}const title=document.getElementById('title');if(title)title.textContent=t().title;render()}return r};show.__clockFix=true;window.show=show}
 const style=document.createElement('style');style.textContent='#hora .quiz{max-width:760px}#hora input{min-width:min(340px,100%);font-size:15px;padding:12px}#hora .table{min-width:620px}.conjtable thead th[data-finnish]{white-space:normal;min-width:108px}.conjtable .pronoun-gloss{display:block;font-size:10px;font-weight:400;text-transform:none;margin-top:4px;color:#777}.conjtable td label{display:block;text-align:center;font-size:11px;white-space:normal}';document.head.appendChild(style);render();
 })();
-</script></body></html>
+</script>
+<script>
+(function(){
+'use strict';
+if(window.__suomiExamPracticeV1)return;
+window.__suomiExamPracticeV1=true;
+const UI={
+es:{title:'Prácticas de examen',intro:'Practica los formatos de tu examen con respuestas escritas y correcciones explicadas. El simulacro mezcla los bloques del temario.',chapter:'Capítulo',allChapters:'Todos los capítulos',topic:'Tipo de ejercicio',allTopics:'Todos los formatos',topics:{conversation:'Conversación y presentación',verbs:'Verbos afirmativos',negative:'Verbos negativos',yesno:'Preguntas sí/no',cases:'Mihin · Missä · Mistä',time:'La hora',texts:'Frases y textos',vocab:'Vocabulario',writing:'Redacción breve'},practice:'Practicar una pregunta',mock:'Empezar simulacro',available:'preguntas disponibles',mockInfo:'El simulacro incluye hasta 20 tareas escritas variadas. El filtro de capítulo se aplica a la práctica y al simulacro.',chapterWord:'Capítulo',practiceNumber:'Práctica',question:'Pregunta',of:'de',answer:'Escribe tu respuesta en finés…',check:'Comprobar respuesta',skip:'Saltar',next:'Siguiente pregunta →',newPractice:'Otra pregunta →',exit:'Volver al inicio del examen',correct:'¡Correcto!',review:'Vamos a corregirlo.',expected:'Respuesta esperada',why:'Por qué',model:'Ejemplo de referencia',criteria:'Criterios clave',meets:'Cumple',misses:'Falta revisar',skipped:'Sin respuesta',finishTitle:'Simulacro terminado',score:'Puntuación',best:'Mejor resultado',reviewMistakes:'Repasar fallos',again:'Otro simulacro',back:'Volver a practicar',noQuestions:'No hay preguntas para esa combinación. Elige otro capítulo o formato.',typed:'Tu respuesta',items:'tareas escritas en el banco',positive:'afirmativa',negativeForm:'negativa',type:'tipo',for:'para',allFormats:'Todos los formatos',timeWhy:'Yli se usa para los minutos después de la hora; vaille se usa para los minutos que faltan. Puoli viisi significa las 4:30: “media” apunta a la hora siguiente.',caseWhy:{mihin:'Mihin? indica destino: adónde. Para muchos lugares se usa -Vn o -seen; koti cambia a kotiin.',missä:'Missä? indica ubicación: dónde. El inessivo suele terminar en -ssa o -ssä; koti cambia a kotona.',mistä:'Mistä? indica origen: de dónde. El elativo suele terminar en -sta o -stä; koti cambia a kotoa.'},verbPositive:'Identifica el tipo y el tema verbal; añade la terminación de la persona y respeta la armonía vocálica.',verbNegative:'El negativo usa el auxiliar conjugado por persona (en, et, ei, emme, ette, eivät) + tema negativo. El verbo principal no lleva la terminación afirmativa.',yesNoWhy:'En una pregunta sí/no, añade -ko o -kö al verbo conjugado y coloca el verbo al principio. Onko sinulla…? es la forma usada con olla.',translationWhy:'Fíjate en el orden de palabras y en el caso exigido por el verbo. Las dos formas aceptadas son variantes naturales.',correctCount:'correctas',selfCheck:'La redacción se revisa con criterios de contenido y estructuras; compara también el ejemplo.'},
+en:{title:'Exam practice',intro:'Practise the exam formats with written answers and explained corrections. The mock exam mixes tasks from your syllabus.',chapter:'Chapter',allChapters:'All chapters',topic:'Exercise type',allTopics:'All formats',topics:{conversation:'Conversation and introductions',verbs:'Affirmative verb forms',negative:'Negative verb forms',yesno:'Yes/no questions',cases:'Mihin · Missä · Mistä',time:'Telling the time',texts:'Sentences and short texts',vocab:'Vocabulary',writing:'Short composition'},practice:'Practise one question',mock:'Start mock exam',available:'questions available',mockInfo:'The mock exam contains up to 20 varied written tasks. The chapter filter applies to practice and the mock exam.',chapterWord:'Chapter',practiceNumber:'Practice',question:'Question',of:'of',answer:'Write your answer in Finnish…',check:'Check answer',skip:'Skip',next:'Next question →',newPractice:'Another question →',exit:'Return to exam start',correct:'Correct!',review:'Let’s correct it.',expected:'Expected answer',why:'Why',model:'Model answer',criteria:'Key criteria',meets:'Met',misses:'Review',skipped:'No answer',finishTitle:'Mock exam complete',score:'Score',best:'Best result',reviewMistakes:'Review mistakes',again:'Another mock exam',back:'Back to practice',noQuestions:'No questions match those filters. Choose another chapter or format.',typed:'Your answer',items:'written tasks in the bank',positive:'affirmative',negativeForm:'negative',type:'type',for:'for',allFormats:'All formats',timeWhy:'Yli is used for minutes past the hour; vaille is used for minutes to the hour. Puoli viisi means 4:30: the Finnish “half” points to the next hour.',caseWhy:{mihin:'Mihin? asks for a destination: where to? Many place names use -Vn or -seen; koti changes to kotiin.',missä:'Missä? asks about location: where? The inessive often ends in -ssa or -ssä; koti changes to kotona.',mistä:'Mistä? asks about origin: where from? The elative often ends in -sta or -stä; koti changes to kotoa.'},verbPositive:'Identify the verb type and stem, add the person ending, and follow Finnish vowel harmony.',verbNegative:'Finnish negation uses a person-specific auxiliary (en, et, ei, emme, ette, eivät) + the negative stem. The main verb has no affirmative person ending.',yesNoWhy:'For a yes/no question, add -ko or -kö to the conjugated verb and move it to the beginning. Onko sinulla…? is the form used with olla.',translationWhy:'Check the word order and the case required by the verb. Both accepted answers are natural variants.',correctCount:'correct',selfCheck:'Composition is checked for key content and structures; compare your writing with the model too.'},
+de:{title:'Prüfungsübungen',intro:'Übe die Prüfungsformate mit schriftlichen Antworten und erklärten Korrekturen. Die Prüfungssimulation mischt Aufgaben aus deinem Stoff.',chapter:'Kapitel',allChapters:'Alle Kapitel',topic:'Aufgabentyp',allTopics:'Alle Formate',topics:{conversation:'Gespräch und Vorstellung',verbs:'Positive Verbformen',negative:'Negative Verbformen',yesno:'Ja/Nein-Fragen',cases:'Mihin · Missä · Mistä',time:'Uhrzeit',texts:'Sätze und kurze Texte',vocab:'Wortschatz',writing:'Kurzer Text'},practice:'Eine Frage üben',mock:'Prüfungssimulation starten',available:'Fragen verfügbar',mockInfo:'Die Prüfungssimulation enthält bis zu 20 abwechslungsreiche Schreibaufgaben. Der Kapitelfilter gilt für Übung und Simulation.',chapterWord:'Kapitel',practiceNumber:'Übung',question:'Frage',of:'von',answer:'Schreibe deine Antwort auf Finnisch…',check:'Antwort prüfen',skip:'Überspringen',next:'Nächste Frage →',newPractice:'Nächste Übung →',exit:'Zurück zum Prüfungsstart',correct:'Richtig!',review:'Wir korrigieren das.',expected:'Erwartete Antwort',why:'Warum',model:'Musterlösung',criteria:'Wichtige Kriterien',meets:'Erfüllt',misses:'Prüfen',skipped:'Keine Antwort',finishTitle:'Prüfungssimulation beendet',score:'Punktzahl',best:'Bestes Ergebnis',reviewMistakes:'Fehler wiederholen',again:'Noch eine Simulation',back:'Zurück zum Üben',noQuestions:'Für diese Filter gibt es keine Fragen. Wähle ein anderes Kapitel oder Format.',typed:'Deine Antwort',items:'schriftliche Aufgaben im Fragenpool',positive:'positive',negativeForm:'negative',type:'Typ',for:'für',allFormats:'Alle Formate',timeWhy:'Yli steht für Minuten nach der vollen Stunde; vaille für Minuten bis zur nächsten Stunde. Puoli viisi bedeutet 4:30: Das finnische „halb“ zeigt auf die folgende Stunde.',caseWhy:{mihin:'Mihin? fragt nach einem Ziel: wohin? Viele Ortsnamen verwenden -Vn oder -seen; koti wird zu kotiin.',missä:'Missä? fragt nach einem Ort: wo? Der Inessiv endet oft auf -ssa oder -ssä; koti wird zu kotona.',mistä:'Mistä? fragt nach dem Ursprung: woher? Der Elativ endet oft auf -sta oder -stä; koti wird zu kotoa.'},verbPositive:'Erkenne Verbtyp und Stamm, ergänze die Personenendung und beachte die finnische Vokalharmonie.',verbNegative:'Die finnische Verneinung besteht aus einem konjugierten Hilfsverb (en, et, ei, emme, ette, eivät) und dem Negativstamm. Das Vollverb hat keine positive Personenendung.',yesNoWhy:'Bei Ja/Nein-Fragen kommt -ko oder -kö an das konjugierte Verb; das Verb steht am Satzanfang. Onko sinulla…? ist die Form mit olla.',translationWhy:'Achte auf die Wortstellung und den vom Verb verlangten Kasus. Beide akzeptierten Antworten sind natürliche Varianten.',correctCount:'richtig',selfCheck:'Der Text wird anhand von Inhalt und Strukturen geprüft; vergleiche ihn zusätzlich mit dem Muster.'}
+};
+const locale=()=>{const l=localStorage.getItem('suomi15_lang')||'es';return UI[l]?l:'es'};
+const tr=(o,l)=>typeof o==='string'?o:(o?.[l]||o?.es||'');
+const T=()=>UI[locale()];
+const BANK=[];
+let serial=0;
+function localizeWhy(why){
+ if(why&&typeof why==='object')return why;
+ if(why===UI.es.verbNegative)return trWhy(UI.es.verbNegative,UI.en.verbNegative,UI.de.verbNegative);
+ if(why===UI.es.verbPositive)return trWhy(UI.es.verbPositive,UI.en.verbPositive,UI.de.verbPositive);
+ if(why===UI.es.selfCheck)return trWhy(UI.es.selfCheck,UI.en.selfCheck,UI.de.selfCheck);
+ return trWhy(UI.es.translationWhy,UI.en.translationWhy,UI.de.translationWhy);
+}
+function add(group,ch,prompt,accept,why,extra){
+ const q={id:'exam-'+(++serial),group:group,chapter:String(ch||'11'),prompt:prompt,accept:Array.isArray(accept)?accept:[accept],why:localizeWhy(why)};
+ if(extra)Object.assign(q,extra);
+ BANK.push(q);return q;
+}
+function trPrompt(es,en,de){return {es:es,en:en,de:de}}
+function trWhy(es,en,de){return {es:es,en:en,de:de}}
+const interview=[
+{ch:'1',es:'¿Cómo te llamas?',en:'What is your name?',de:'Wie heißt du?',fi:['Mikä sun nimi on?','Mikä sinun nimesi on?']},
+{ch:'1',es:'¿Cómo se escribe?',en:'How do you spell it?',de:'Wie schreibt man das?',fi:['Miten se kirjoitetaan?']},
+{ch:'3',es:'¿De qué nacionalidad eres?',en:'What is your nationality?',de:'Welche Staatsangehörigkeit hast du?',fi:['Minkä maalainen sä olet?','Minkä maalainen sinä olet?']},
+{ch:'3',es:'¿De dónde eres?',en:'Where are you from?',de:'Woher kommst du?',fi:['Mistä sä olet kotoisin?','Mistä sinä olet kotoisin?']},
+{ch:'3',es:'¿Qué idiomas hablas?',en:'What languages do you speak?',de:'Welche Sprachen sprichst du?',fi:['Mitä kieliä sä puhut?','Mitä kieliä sinä puhut?']},
+{ch:'3',es:'¿Hablas finés?',en:'Do you speak Finnish?',de:'Sprichst du Finnisch?',fi:['Puhutko suomea?']},
+{ch:'3',es:'¿Hablas inglés?',en:'Do you speak English?',de:'Sprichst du Englisch?',fi:['Puhutko englantia?']},
+{ch:'4',es:'¿Dónde vives?',en:'Where do you live?',de:'Wo wohnst du?',fi:['Missä sä asut?','Missä sinä asut?']},
+{ch:'4',es:'¿Cuántos años tienes?',en:'How old are you?',de:'Wie alt bist du?',fi:['Kuinka vanha sä olet?','Kuinka vanha sinä olet?']},
+{ch:'4',es:'¿Qué estudias?',en:'What are you studying?',de:'Was studierst du?',fi:['Mitä sä opiskelet?','Mitä sinä opiskelet?']},
+{ch:'4',es:'¿Dónde estudias?',en:'Where do you study?',de:'Wo studierst du?',fi:['Missä sä opiskelet?','Missä sinä opiskelet?']},
+{ch:'5',es:'¿Tienes familia?',en:'Do you have a family?',de:'Hast du eine Familie?',fi:['Onko sulla perhettä?','Onko sinulla perhettä?']},
+{ch:'5',es:'¿Tienes hermanos?',en:'Do you have siblings?',de:'Hast du Geschwister?',fi:['Onko sulla sisaruksia?','Onko sinulla sisaruksia?']},
+{ch:'7',es:'¿Qué aficiones tienes?',en:'What hobbies do you have?',de:'Welche Hobbys hast du?',fi:['Mitä sä harrastat?','Mitä sinä harrastat?']},
+{ch:'7',es:'¿Qué te gusta hacer?',en:'What do you like doing?',de:'Was machst du gern?',fi:['Mitä sä tykkäät tehdä?','Mitä sinä tykkäät tehdä?']},
+{ch:'7',es:'¿Qué haces en tu tiempo libre?',en:'What do you do in your free time?',de:'Was machst du in deiner Freizeit?',fi:['Mitä sä teet vapaa-ajalla?','Mitä sinä teet vapaa-ajalla?']},
+{ch:'8',es:'¿Cuál es tu comida favorita?',en:'What is your favourite food?',de:'Was ist dein Lieblingsessen?',fi:['Mikä sun lempiruoka on?','Mikä sinun lempiruokasi on?']},
+{ch:'8',es:'¿Qué comes en el almuerzo?',en:'What do you eat for lunch?',de:'Was isst du zum Mittagessen?',fi:['Mitä sä syöt lounaalla?','Mitä sinä syöt lounaalla?']},
+{ch:'8',es:'¿Qué bebes?',en:'What do you drink?',de:'Was trinkst du?',fi:['Mitä sä juot?','Mitä sinä juot?']},
+{ch:'9',es:'¿Qué hora es?',en:'What time is it?',de:'Wie spät ist es?',fi:['Paljonko kello on?']},
+{ch:'9',es:'¿A qué hora?',en:'At what time?',de:'Um wie viel Uhr?',fi:['Mihin aikaan?']},
+{ch:'11',es:'¿Adónde vas?',en:'Where are you going to?',de:'Wohin gehst du?',fi:['Mihin sä menet?','Mihin sinä menet?']},
+{ch:'11',es:'¿Dónde estás?',en:'Where are you?',de:'Wo bist du?',fi:['Missä sä olet?','Missä sinä olet?']},
+{ch:'11',es:'¿De dónde vienes?',en:'Where are you coming from?',de:'Woher kommst du?',fi:['Mistä sä tulet?','Mistä sinä tulet?']}
+];
+const dialogueWhy=trWhy('Comprueba la palabra interrogativa: mihin = adónde, missä = dónde, mistä = de dónde. Sä es coloquial; sinä es la forma plena.','Check the question word: mihin = where to, missä = where, mistä = where from. Sä is colloquial; sinä is the full form.','Achte auf das Fragewort: mihin = wohin, missä = wo, mistä = woher. Sä ist umgangssprachlich; sinä ist die volle Form.');
+interview.forEach(x=>add('conversation',x.ch,trPrompt('Traduce al finés: «'+x.es+'»','Translate into Finnish: “'+x.en+'”','Übersetze ins Finnische: „'+x.de+'“'),x.fi,dialogueWhy));
+const replies=[
+{ch:'3',q:'Mitä kuuluu?',a:['Hyvää, kiitos!','Ihan hyvää, kiitos!'],es:'¿Qué tal?',en:'How are you?',de:'Wie geht es dir?'},
+{ch:'3',q:'Minkä maalainen sä olet?',a:['Olen espanjalainen.'],es:'¿De qué nacionalidad eres?',en:'What is your nationality?',de:'Welche Staatsangehörigkeit hast du?'},
+{ch:'3',q:'Mistä sä olet kotoisin?',a:['Olen Espanjasta.','Olen kotoisin Espanjasta.'],es:'¿De dónde eres?',en:'Where are you from?',de:'Woher kommst du?'},
+{ch:'3',q:'Mitä kieliä sä puhut?',a:['Mä puhun suomea, ruotsia, englantia ja espanjaa.','Puhun suomea, ruotsia, englantia ja espanjaa.'],es:'¿Qué idiomas hablas?',en:'What languages do you speak?',de:'Welche Sprachen sprichst du?'},
+{ch:'5',q:'Onko sulla perhettä?',a:['Joo, on mulla perhe; äiti ja isä sekä sisko.','Joo, minulla on perhe; äiti ja isä sekä sisko.'],es:'¿Tienes familia?',en:'Do you have a family?',de:'Hast du eine Familie?'},
+{ch:'4',q:'Missä sä asut?',a:['Asun Jyväskylässä.'],es:'¿Dónde vives?',en:'Where do you live?',de:'Wo wohnst du?'},
+{ch:'4',q:'Kuinka vanha sä olet?',a:['Olen 21-vuotias.','Olen kaksikymmentäyksivuotias.'],es:'¿Cuántos años tienes?',en:'How old are you?',de:'Wie alt bist du?'},
+{ch:'4',q:'Mitä sä opiskelet?',a:['Opiskelen insinööriksi.'],es:'¿Qué estudias?',en:'What are you studying?',de:'Was studierst du?'},
+{ch:'4',q:'Missä sä opiskelet?',a:['Opiskelen JAMKissa.'],es:'¿Dónde estudias?',en:'Where do you study?',de:'Wo studierst du?'},
+{ch:'5',q:'Onko sulla sisaruksia?',a:['Joo, mulla on yksi veli.','Kyllä, mulla on yksi veli.'],es:'¿Tienes hermanos?',en:'Do you have siblings?',de:'Hast du Geschwister?'},
+{ch:'7',q:'Mitä sä harrastat?',a:['Harrastan urheilua.'],es:'¿Qué aficiones tienes?',en:'What hobbies do you have?',de:'Welche Hobbys hast du?'},
+{ch:'7',q:'Mitä sä tykkäät tehdä?',a:['Tykkään pelata videopelejä.'],es:'¿Qué te gusta hacer?',en:'What do you like doing?',de:'Was machst du gern?'},
+{ch:'7',q:'Mitä sä teet vapaa-ajalla?',a:['Käyn salilla ja kuuntelen musiikkia.'],es:'¿Qué haces en tu tiempo libre?',en:'What do you do in your free time?',de:'Was machst du in deiner Freizeit?'},
+{ch:'3',q:'Puhutko suomea?',a:['Puhun vähän suomea.'],es:'¿Hablas finés?',en:'Do you speak Finnish?',de:'Sprichst du Finnisch?'},
+{ch:'3',q:'Puhutko englantia?',a:['Joo, puhun englantia.','Kyllä, puhun englantia.'],es:'¿Hablas inglés?',en:'Do you speak English?',de:'Sprichst du Englisch?'},
+{ch:'8',q:'Mikä sun lempiruoka on?',a:['Mun lempiruoka on pizza.'],es:'¿Cuál es tu comida favorita?',en:'What is your favourite food?',de:'Was ist dein Lieblingsessen?'},
+{ch:'8',q:'Onko sulla lemmikkiä?',a:['Ei, mulla ei ole lemmikkiä.','Ei, minulla ei ole lemmikkiä.'],es:'¿Tienes mascota?',en:'Do you have a pet?',de:'Hast du ein Haustier?'}
+];
+replies.forEach(x=>add('conversation',x.ch,trPrompt('Responde en finés a «'+x.q+'» ('+x.es+').','Answer in Finnish: “'+x.q+'” ('+x.en+').','Antworte auf Finnisch: „'+x.q+'“ ('+x.de+').'),x.a,dialogueWhy));
+const translations=[
+{g:'texts',ch:'3',es:'Me llamo Ana.',en:'My name is Ana.',de:'Ich heiße Ana.',fi:['Mun nimi on Ana.','Minun nimeni on Ana.']},
+{g:'texts',ch:'3',es:'Soy de Finlandia.',en:'I am from Finland.',de:'Ich komme aus Finnland.',fi:['Olen kotoisin Suomesta.','Mä olen kotoisin Suomesta.']},
+{g:'texts',ch:'3',es:'Hablo un poco de finés.',en:'I speak a little Finnish.',de:'Ich spreche ein wenig Finnisch.',fi:['Puhun vähän suomea.']},
+{g:'texts',ch:'3',es:'Muchas gracias.',en:'Thank you very much.',de:'Vielen Dank.',fi:['Kiitos paljon.','Paljon kiitoksia.']},
+{g:'texts',ch:'4',es:'Soy estudiante.',en:'I am a student.',de:'Ich bin Student/in.',fi:['Olen opiskelija.','Mä olen opiskelija.']},
+{g:'texts',ch:'4',es:'No soy profesor/a.',en:'I am not a teacher.',de:'Ich bin kein/e Lehrer/in.',fi:['En ole opettaja.']},
+{g:'texts',ch:'4',es:'Ella no es turista.',en:'She is not a tourist.',de:'Sie ist keine Touristin.',fi:['Hän ei ole turisti.']},
+{g:'texts',ch:'5',es:'Mi madre es profesora.',en:'My mother is a teacher.',de:'Meine Mutter ist Lehrerin.',fi:['Mun äiti on opettaja.','Äitini on opettaja.']},
+{g:'texts',ch:'5',es:'Tengo dos hermanas.',en:'I have two sisters.',de:'Ich habe zwei Schwestern.',fi:['Mulla on kaksi siskoa.','Minulla on kaksi siskoa.','Minulla on kaksi sisarta.']},
+{g:'texts',ch:'5',es:'Mi hermano vive en Jyväskylä.',en:'My brother lives in Jyväskylä.',de:'Mein Bruder wohnt in Jyväskylä.',fi:['Mun veli asuu Jyväskylässä.','Veljeni asuu Jyväskylässä.']},
+{g:'texts',ch:'6',es:'Tengo un perro.',en:'I have a dog.',de:'Ich habe einen Hund.',fi:['Minulla on koira.','Mulla on koira.']},
+{g:'texts',ch:'6',es:'¿Tienes teléfono?',en:'Do you have a phone?',de:'Hast du ein Telefon?',fi:['Onko sulla puhelin?','Onko sinulla puhelin?']},
+{g:'texts',ch:'7',es:'Hablo finés e inglés.',en:'I speak Finnish and English.',de:'Ich spreche Finnisch und Englisch.',fi:['Puhun suomea ja englantia.']},
+{g:'texts',ch:'7',es:'Me gusta jugar a videojuegos.',en:'I like playing video games.',de:'Ich spiele gern Videospiele.',fi:['Tykkään pelata videopelejä.']},
+{g:'texts',ch:'7',es:'Voy al gimnasio y escucho música.',en:'I go to the gym and listen to music.',de:'Ich gehe ins Fitnessstudio und höre Musik.',fi:['Käyn salilla ja kuuntelen musiikkia.']},
+{g:'texts',ch:'8',es:'En Finlandia suelo comer pollo, arroz y ensalada en el almuerzo.',en:'In Finland, I usually eat chicken, rice and salad for lunch.',de:'In Finnland esse ich mittags normalerweise Hähnchen, Reis und Salat.',fi:['Suomessa syön lounaalla yleensä kanaa, riisiä ja salaattia.']},
+{g:'texts',ch:'8',es:'A veces como pescado y patatas.',en:'Sometimes I eat fish and potatoes.',de:'Manchmal esse ich Fisch und Kartoffeln.',fi:['Joskus syön kalaa ja perunoita.']},
+{g:'texts',ch:'8',es:'Normalmente bebo agua o leche.',en:'I usually drink water or milk.',de:'Normalerweise trinke ich Wasser oder Milch.',fi:['Juon yleensä vettä tai maitoa.']},
+{g:'texts',ch:'8',es:'También como pan y fruta.',en:'I also eat bread and fruit.',de:'Ich esse auch Brot und Obst.',fi:['Syön myös leipää ja hedelmiä.']},
+{g:'texts',ch:'8',es:'La comida está buena y es saludable.',en:'The food is tasty and healthy.',de:'Das Essen ist gut und gesund.',fi:['Ruoka on hyvää ja terveellistä.']},
+{g:'texts',ch:'8',es:'¡Me gusta la comida finlandesa!',en:'I like Finnish food!',de:'Ich mag finnisches Essen!',fi:['Pidän suomalaisesta ruoasta!']},
+{g:'texts',ch:'5',es:'Tengo familia.',en:'I have a family.',de:'Ich habe eine Familie.',fi:['Minulla on perhe.','Mulla on perhe.']},
+{g:'texts',ch:'5',es:'Mi familia está formada por mi madre, mi padre y una hermana.',en:'My family consists of my mother, father and one sister.',de:'Zu meiner Familie gehören meine Mutter, mein Vater und eine Schwester.',fi:['Perheeseeni kuuluu äiti, isä ja yksi sisko.','Perheeseeni kuuluvat äiti, isä ja yksi sisko.']},
+{g:'texts',ch:'5',es:'Mi madre y mi padre viven en España.',en:'My mother and father live in Spain.',de:'Meine Mutter und mein Vater leben in Spanien.',fi:['Äitini ja isäni asuvat Espanjassa.']},
+{g:'texts',ch:'5',es:'Mi familia es agradable e importante para mí.',en:'My family is kind and important to me.',de:'Meine Familie ist nett und wichtig für mich.',fi:['Perheeni on mukava ja tärkeä minulle.']},
+{g:'texts',ch:'5',es:'Quiero a mi familia.',en:'I love my family.',de:'Ich liebe meine Familie.',fi:['Rakastan perhettäni.']},
+{g:'texts',ch:'9',es:'Me despierto a las siete.',en:'I wake up at seven.',de:'Ich wache um sieben Uhr auf.',fi:['Herään kello seitsemän.']},
+{g:'texts',ch:'9',es:'Voy a la escuela a las ocho.',en:'I go to school at eight.',de:'Ich gehe um acht Uhr zur Schule.',fi:['Menen kouluun kello kahdeksan.']},
+{g:'texts',ch:'9',es:'Estoy en la escuela por la mañana.',en:'I am at school in the morning.',de:'Ich bin am Morgen in der Schule.',fi:['Olen koulussa aamulla.']},
+{g:'texts',ch:'9',es:'Vuelvo de la escuela a las tres.',en:'I come back from school at three.',de:'Ich komme um drei Uhr aus der Schule zurück.',fi:['Tulen koulusta kello kolme.']},
+{g:'texts',ch:'11',es:'Jenni va a la piscina por la tarde.',en:'Jenni goes to the swimming pool in the afternoon.',de:'Jenni geht am Nachmittag ins Schwimmbad.',fi:['Jenni menee uimahalliin iltapäivällä.']},
+{g:'texts',ch:'11',es:'Jenni está en la biblioteca.',en:'Jenni is at the library.',de:'Jenni ist in der Bibliothek.',fi:['Jenni on kirjastossa.']},
+{g:'texts',ch:'11',es:'Jenni vuelve de casa.',en:'Jenni is coming from home.',de:'Jenni kommt von zu Hause.',fi:['Jenni tulee kotoa.']}
+];
+translations.forEach(x=>{
+ const why=x.g==='texts'&&Number(x.ch)>=5?UI.es.translationWhy:UI.es.translationWhy;
+ add(x.g,x.ch,trPrompt('Escribe en finés: «'+x.es+'»','Write in Finnish: “'+x.en+'”','Schreibe auf Finnisch: „'+x.de+'“'),x.fi,why);
+});
+const yesNo=[
+['4','Sinä puhut suomea.','Puhutko suomea?','Afirmativa puhut → Puhutko; el verbo conjugado pasa al principio.','Statement puhut → Puhutko; move the conjugated verb to the beginning.','Aussage puhut → Puhutko; das konjugierte Verb kommt an den Satzanfang.'],
+['4','Sinä asut Suomessa.','Asutko Suomessa?','Añade -ko al verbo asut y conserva Suomessa.','Add -ko to asut and keep Suomessa.','Hänge -ko an asut an; Suomessa bleibt unverändert.'],
+['4','Hän opiskelee.','Opiskeleeko hän?','El verbo termina en vocal larga -ee; añade -ko: opiskeleeko.','The verb ends in long -ee; add -ko: opiskeleeko.','Das Verb endet auf langem -ee; ergänze -ko: opiskeleeko.'],
+['4','Sinä olet espanjalainen.','Oletko espanjalainen?','Añade -ko a olet: Oletko.','Add -ko to olet: Oletko.','Hänge -ko an olet: Oletko.'],
+['4','Hän asuu Jyväskylässä.','Asuuko hän Jyväskylässä?','Añade -ko a asuu y coloca el verbo antes del sujeto.','Add -ko to asuu and put the verb before the subject.','Hänge -ko an asuu und setze das Verb vor das Subjekt.'],
+['4','Te puhutte suomea.','Puhutteko suomea?','La terminación de te es -tte; luego se añade -ko.','The te ending is -tte; then add -ko.','Die te-Endung ist -tte; danach folgt -ko.'],
+['4','Me menemme kouluun.','Menemmekö kouluun?','Menemme termina en e; la armonía vocálica requiere -kö.','Menemme ends in e; vowel harmony requires -kö.','Menemme endet auf e; die Vokalharmonie verlangt -kö.'],
+['4','Sinä harrastat urheilua.','Harrastatko urheilua?','Añade -ko a harrastat; urheilua se mantiene en partitivo.','Add -ko to harrastat; urheilua stays in the partitive.','Hänge -ko an harrastat; urheilua bleibt im Partitiv.'],
+['4','Sinä puhut englantia.','Puhutko englantia?','Puhut + ko; el objeto englantia permanece en partitivo.','Puhut + ko; englantia stays in the partitive.','Puhut + ko; englantia bleibt im Partitiv.'],
+['4','Sinulla on perhettä.','Onko sinulla perhettä?','Con olla, forma la pregunta con onko; sinulla y perhettä se mantienen.','With olla, form the question with onko; keep sinulla and perhettä.','Mit olla bildet man die Frage mit onko; sinulla und perhettä bleiben stehen.'],
+['4','Hänellä on koira.','Onko hänellä koira?','Con olla, usa onko al principio y conserva hänellä.','With olla, use onko first and keep hänellä.','Mit olla steht onko am Anfang; hänellä bleibt erhalten.'],
+['7','Sinä käyt salilla.','Käytkö salilla?','Añade -kö a käyt; salilla indica dónde haces la actividad.','Add -kö to käyt; salilla expresses where the activity happens.','Hänge -kö an käyt; salilla bezeichnet den Ort der Aktivität.']
+];
+yesNo.forEach(x=>add('yesno',x[0],trPrompt('Convierte en pregunta sí/no: «'+x[1]+'»','Turn this into a yes/no question: “'+x[1]+'”','Bilde eine Ja/Nein-Frage: „'+x[1]+'“'),[x[2]],trWhy(x[3],x[4],x[5])));
+const placeRows=[
+['koulu','kouluun','koulussa','koulusta','9'],
+['uimahalli','uimahalliin','uimahallissa','uimahallista','11'],
+['kirjasto','kirjastoon','kirjastossa','kirjastosta','11'],
+['koti','kotiin','kotona','kotoa','11'],
+['Suomi','Suomeen','Suomessa','Suomesta','3'],
+['Espanja','Espanjaan','Espanjassa','Espanjasta','3'],
+['Jyväskylä','Jyväskylään','Jyväskylässä','Jyväskylästä','4'],
+['kauppa','kauppaan','kaupassa','kaupasta','8']
+];
+placeRows.forEach(row=>{
+ const [noun,to,inAt,from,ch]=row;
+ [['mihin',to,'Mihin?','adónde'],['missä',inAt,'Missä?','dónde'],['mistä',from,'Mistä?','de dónde']].forEach(part=>{
+  const [key,form,qfi,esMeaning]=part;
+  const es='Completa con la forma de '+qfi+' ('+esMeaning+'): '+(key==='mihin'?'Minä menen':key==='missä'?'Minä olen':'Minä tulen')+' ____ ('+noun+').';
+  const en='Fill in the '+qfi+' form ('+(key==='mihin'?'where to':key==='missä'?'where':'where from')+'): '+(key==='mihin'?'Minä menen':key==='missä'?'Minä olen':'Minä tulen')+' ____ ('+noun+').';
+  const de='Ergänze die '+qfi+'-Form ('+(key==='mihin'?'wohin':key==='missä'?'wo':'woher')+'): '+(key==='mihin'?'Minä menen':key==='missä'?'Minä olen':'Minä tulen')+' ____ ('+noun+').';
+  add('cases',ch,trPrompt(es,en,de),[form],{es:UI.es.caseWhy[key],en:UI.en.caseWhy[key],de:UI.de.caseWhy[key]});
+ });
+});
+const verbs=Array.isArray(window.suomiVerbData)?window.suomiVerbData:[];
+const persons=['minä','sinä','hän / se','me','te','he / ne'];
+const gloss={es:['yo','tú','él/ella','nosotros/as','vosotros/as','ellos/as'],en:['I','you (singular)','he/she','we','you (plural)','they'],de:['ich','du','er/sie','wir','ihr','sie']};
+const negAux=['en','et','ei','emme','ette','eivät'];
+const types=Array.from(new Set(verbs.map(v=>Number(v[0])).filter(n=>n>=1&&n<=5)));
+verbs.forEach(v=>{
+ if(!Array.isArray(v[3])||v[3].length!==6||!v[4])return;
+ for(let i=0;i<6;i++)for(let negative=0;negative<=1;negative++){
+  const group=negative?'negative':'verbs';
+  const expected=negative?negAux[i]+' '+v[4]:v[3][i];
+  const prompt={es:'Escribe la forma '+(negative?'negativa':'afirmativa')+' de '+v[1]+' (tipo '+v[0]+') para '+persons[i]+' ('+gloss.es[i]+').',en:'Write the '+(negative?'negative':'affirmative')+' form of '+v[1]+' (type '+v[0]+') for '+persons[i]+' ('+gloss.en[i]+').',de:'Schreibe die '+(negative?'negative':'positive')+' Form von '+v[1]+' (Typ '+v[0]+') für '+persons[i]+' ('+gloss.de[i]+').'};
+  const why=negative?{es:UI.es.verbNegative,en:UI.en.verbNegative,de:UI.de.verbNegative}:{es:UI.es.verbPositive,en:UI.en.verbPositive,de:UI.de.verbPositive};
+  add(group,'10',prompt,[expected],why,{verbType:Number(v[0]),verb:v[1],person:i});
+ }
+});
+if(!verbs.some(v=>v[1]==='olla')){
+ const olla=['olen','olet','on','olemme','olette','ovat'],stem='ole';
+ for(let i=0;i<6;i++)for(let negative=0;negative<=1;negative++)add(negative?'negative':'verbs','4',
+  {es:'Escribe la forma '+(negative?'negativa':'afirmativa')+' de olla (ser/estar) para '+persons[i]+' ('+gloss.es[i]+').',en:'Write the '+(negative?'negative':'affirmative')+' form of olla (to be) for '+persons[i]+' ('+gloss.en[i]+').',de:'Schreibe die '+(negative?'negative':'positive')+' Form von olla (sein) für '+persons[i]+' ('+gloss.de[i]+').'},
+  [negative?negAux[i]+' '+stem:olla[i]],negative?UI.es.verbNegative:UI.es.verbPositive);
+}
+const times=window.suomiClockLogic?.all?.()||[];
+times.forEach(t=>{
+ const p=trPrompt('Escribe esta hora en finés: '+t.digital+'.','Write this time in Finnish: '+t.digital+'.','Schreibe diese Uhrzeit auf Finnisch: '+t.digital+'.');
+ const min=t.minute;
+ const ex={es:min===30?'Puoli + la hora siguiente: puoli viisi son las 4:30.':min===0?'Tasan indica la hora en punto.':min<30?'Yli indica los minutos después de la hora.':'Vaille indica los minutos que faltan para la hora siguiente.',en:min===30?'Puoli + the next hour: puoli viisi means 4:30.':min===0?'Tasan indicates the exact hour.':min<30?'Yli indicates minutes past the hour.':'Vaille indicates minutes to the next hour.',de:min===30?'Puoli + die nächste Stunde: puoli viisi bedeutet 4:30.':min===0?'Tasan bezeichnet die volle Stunde.':min<30?'Yli bezeichnet Minuten nach der Stunde.':'Vaille bezeichnet Minuten bis zur nächsten Stunde.'};
+ add('time','9',p,t.phrases,ex,{minute:min});
+});
+const vocabGloss=window.suomiVocabLocale||{};
+const vocabRows=Array.isArray(V)?V:[];
+vocabRows.forEach(v=>{
+ if(!v||!v[0]||!v[1])return;
+ const termEn=vocabGloss[v[1]]?.[0]||v[1],termDe=vocabGloss[v[1]]?.[1]||v[1];
+ add('vocab',v[2],trPrompt('Escribe en finés: «'+v[1]+'»','Write in Finnish: “'+termEn+'”','Schreibe auf Finnisch: „'+termDe+'“'),[v[0]],trWhy('Comprueba la ortografía y conserva ä y ö: son letras distintas.','Check the spelling and keep ä and ö: they are different letters.','Achte auf die Schreibweise und auf ä und ö: Das sind verschiedene Buchstaben.'));
+});
+const writing=[
+{ch:'5',prompt:trPrompt('Redacta 4–6 frases sobre tu familia. Incluye quiénes la forman, dónde vive y por qué es importante para ti.','Write 4–6 sentences about your family. Include who is in it, where they live and why they matter to you.','Schreibe 4–6 Sätze über deine Familie. Nenne die Personen, ihren Wohnort und warum sie dir wichtig ist.'),model:'Minulla on perhe. Perheeseeni kuuluu äiti, isä ja yksi sisko. Äitini ja isäni asuvat Espanjassa. Minulla on yksi sisko. Perheeni on mukava ja tärkeä minulle. Rakastan perhettäni.',criteria:[
+{all:['perhe'],label:{es:'Mencioné a mi familia.',en:'I mentioned my family.',de:'Ich habe meine Familie erwähnt.'}},
+{all:['äiti','isä'],label:{es:'Incluí madre y padre.',en:'I included mother and father.',de:'Ich habe Mutter und Vater genannt.'}},
+{all:['asuvat'],any:['espanjassa','suomessa','jyväskylässä'],label:{es:'Usé asuvat + un lugar para decir dónde viven.',en:'I used asuvat + a place to say where they live.',de:'Ich habe asuvat + einen Ort für ihren Wohnort verwendet.'}},
+{any:['rakastan','tärkeä'],label:{es:'Expliqué por qué mi familia es importante.',en:'I said why my family matters.',de:'Ich habe erklärt, warum mir meine Familie wichtig ist.'}}
+]},
+{ch:'8',prompt:trPrompt('Redacta 4–6 frases sobre lo que comes y bebes en Finlandia. Usa una frecuencia y alimentos en partitivo.','Write 4–6 sentences about what you eat and drink in Finland. Use a frequency word and foods in the partitive.','Schreibe 4–6 Sätze darüber, was du in Finnland isst und trinkst. Verwende eine Häufigkeitsangabe und Lebensmittel im Partitiv.'),model:'Suomessa syön lounaalla yleensä kanaa, riisiä ja salaattia. Joskus syön kalaa ja perunoita. Juon yleensä vettä tai maitoa. Syön myös leipää ja hedelmiä. Ruoka on hyvää ja terveellistä. Pidän suomalaisesta ruoasta!',criteria:[
+{all:['syön'],any:['kanaa','kalaa','riisiä','salaattia','perunoita'],label:{es:'Usé syön y al menos un alimento en partitivo.',en:'I used syön and at least one food in the partitive.',de:'Ich habe syön und mindestens ein Lebensmittel im Partitiv verwendet.'}},
+{all:['juon'],any:['vettä','maitoa','kahvia'],label:{es:'Usé juon y una bebida en partitivo.',en:'I used juon and a drink in the partitive.',de:'Ich habe juon und ein Getränk im Partitiv verwendet.'}},
+{any:['yleensä','joskus','usein'],label:{es:'Indiqué con qué frecuencia.',en:'I said how often.',de:'Ich habe angegeben, wie oft.'}},
+{any:['hyvää','terveellistä','pidän suomalaisesta ruoasta'],label:{es:'Añadí una opinión o descripción.',en:'I added an opinion or description.',de:'Ich habe eine Meinung oder Beschreibung ergänzt.'}}
+]},
+{ch:'9',prompt:trPrompt('Escribe el día de Jenni con 4–6 frases. Incluye horas y usa formas de adónde, dónde y de dónde.','Describe Jenni’s day in 4–6 sentences. Include times and forms for where to, where and where from.','Beschreibe Jennis Tag in 4–6 Sätzen. Nenne Uhrzeiten und verwende Formen für wohin, wo und woher.'),model:'Jenni herää kello seitsemän. Hän menee kouluun kello kahdeksan. Hän on koulussa aamulla. Iltapäivällä hän menee uimahalliin. Illalla hän tulee kotiin.',criteria:[
+{any:['kello','seitsemän','kahdeksan','yhdeksän'],label:{es:'Incluí una hora.',en:'I included a time.',de:'Ich habe eine Uhrzeit genannt.'}},
+{any:['kouluun','uimahalliin','kotiin'],label:{es:'Usé un destino (adónde).',en:'I used a destination (where to).',de:'Ich habe ein Ziel (wohin) verwendet.'}},
+{any:['koulussa','uimahallissa','kotona'],label:{es:'Usé una ubicación (dónde).',en:'I used a location (where).',de:'Ich habe einen Ort (wo) verwendet.'}},
+{any:['koulusta','uimahallista','kotoa'],label:{es:'Usé un origen (de dónde).',en:'I used an origin (where from).',de:'Ich habe einen Ausgangspunkt (woher) verwendet.'}}
+]}
+];
+writing.forEach(w=>add('writing',w.ch,w.prompt,[],trWhy(UI.es.selfCheck,UI.en.selfCheck,UI.de.selfCheck),{kind:'rubric',model:w.model,criteria:w.criteria}));
+if(window.suomiLocaleMap){
+ const map={
+ 'Examen · Conversación':['Exam · Conversation','Prüfung · Gespräch'],
+ 'Examen · Verbos afirmativos':['Exam · Affirmative verbs','Prüfung · Positive Verben'],
+ 'Examen · Verbos negativos':['Exam · Negative verbs','Prüfung · Negative Verben'],
+ 'Examen · Preguntas sí/no':['Exam · Yes/no questions','Prüfung · Ja/Nein-Fragen'],
+ 'Examen · Casos':['Exam · Cases','Prüfung · Kasus'],
+ 'Examen · Horas':['Exam · Time expressions','Prüfung · Uhrzeit'],
+ 'Examen · Frases y textos':['Exam · Sentences and texts','Prüfung · Sätze und Texte'],
+ 'Examen · Vocabulario':['Exam · Vocabulary','Prüfung · Wortschatz'],
+ 'Examen · Redacción':['Exam · Composition','Prüfung · Textproduktion']
+ };
+ Object.assign(window.suomiLocaleMap,map);
+}
+const GROUPS=Object.keys(UI.es.topics);
+function getFilters(){
+ const chapter=document.getElementById('examChapter')?.value||'*';
+ const topic=document.getElementById('examTopic')?.value||'*';
+ return {chapter,topic};
+}
+function filterTasks(chapter,topic){
+ return BANK.filter(q=>(chapter==='*'||q.chapter===chapter)&&(topic==='*'||q.group===topic));
+}
+function shuffle(a){
+ const b=a.slice();
+ for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}
+ return b;
+}
+function renderStart(){
+ const section=document.getElementById('examen');
+ if(!section)return;
+ const lang=locale(),t=UI[lang];
+ const oldChapter=document.getElementById('examChapter')?.value||'*';
+ const oldTopic=document.getElementById('examTopic')?.value||'*';
+ const intro=section.querySelector('.intro');
+ if(intro)intro.textContent=t.intro;
+ const filters=section.querySelector('.controls');
+ if(filters){
+  const chapterOptions=['<option value="*">'+t.allChapters+'</option>'];
+  for(let n=1;n<=11;n++)chapterOptions.push('<option value="'+n+'">'+t.chapterWord+' '+n+'</option>');
+  const topicOptions=['<option value="*">'+t.allTopics+'</option>'];
+  GROUPS.forEach(g=>topicOptions.push('<option value="'+g+'">'+t.topics[g]+'</option>'));
+  filters.innerHTML='<label class="exam-filter">'+t.chapter+' <select class="select" id="examChapter">'+chapterOptions.join('')+'</select></label><label class="exam-filter">'+t.topic+' <select class="select" id="examTopic">'+topicOptions.join('')+'</select></label>';
+  document.getElementById('examChapter').value=[...document.getElementById('examChapter').options].some(o=>o.value===oldChapter)?oldChapter:'*';
+  document.getElementById('examTopic').value=[...document.getElementById('examTopic').options].some(o=>o.value===oldTopic)?oldTopic:'*';
+  document.getElementById('examChapter').onchange=renderStart;
+  document.getElementById('examTopic').onchange=renderStart;
+ }
+ const title=document.getElementById('title');
+ if(title&&document.querySelector('#nav .on')?.dataset.page==='examen')title.textContent=t.title;
+ const n=filterTasks(oldChapter,oldTopic).length;
+ document.getElementById('exam').innerHTML='<div class="card exam-start"><div class="head"><h2>'+t.title+'</h2><span class="sub">'+n+' '+t.available+'</span></div><p>'+t.mockInfo+'</p><p class="sub">'+BANK.length+' '+t.items+'. '+t.selfCheck+'</p><div class="controls"><button class="btn" onclick="startExamPractice()">'+t.practice+'</button><button class="btn primary" onclick="startExam()">'+t.mock+'</button></div></div>';
+}
+let runMode='start',mockTasks=[],mockIndex=0,practiceNumber=0,activeTask=null,answerText='',lastResult=null,mockOutcomes=[];
+function promptText(q,l){return tr(q.prompt,l)}
+function groupText(q,l){return UI[l].topics[q.group]||q.group}
+function normalize(s){return String(s||'').normalize('NFC').toLocaleLowerCase('fi').trim().replace(/[.,!?;:]/g,'').replace(/\s+/g,' ')}
+function editDistance(a,b){
+ a=normalize(a);b=normalize(b);
+ const A=Array.from(a),B=Array.from(b),n=A.length,m=B.length;
+ const d=Array.from({length:n+1},()=>new Uint16Array(m+1));
+ for(let i=n;i>=0;i--)d[i][m]=n-i;
+ for(let j=m;j>=0;j--)d[n][j]=m-j;
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=A[i]===B[j]?d[i+1][j+1]:1+Math.min(d[i+1][j+1],d[i+1][j],d[i][j+1]);
+ let i=0,j=0,ah='',bh='';
+ while(i<n||j<m){
+  if(i<n&&j<m&&A[i]===B[j]){ah+='<span class="same">'+esc(A[i])+'</span>';bh+='<span class="same">'+esc(B[j])+'</span>';i++;j++;continue}
+  const sub=i<n&&j<m?d[i+1][j+1]:65535,del=i<n?d[i+1][j]:65535,ins=j<m?d[i][j+1]:65535,min=Math.min(sub,del,ins);
+  if(sub===min){ah+='<span class="wrong">'+esc(A[i])+'</span>';bh+='<span class="missing">'+esc(B[j])+'</span>';i++;j++}
+  else if(del===min){ah+='<span class="wrong">'+esc(A[i])+'</span>';i++}
+  else{bh+='<span class="missing">'+esc(B[j])+'</span>';j++}
+ }
+ return {answer:ah,expected:bh};
+}
+function bestAnswer(q,answer){
+ return q.accept.reduce((best,x)=>editDistance(answer,x)<editDistance(answer,best)?x:best,q.accept[0]||'');
+}
+function rubricCheck(q,value){
+ const n=normalize(value);
+ const rows=q.criteria.map(c=>{
+  const ok=(c.all||[]).every(x=>n.includes(normalize(x)))&&(!(c.any||[]).length||c.any.some(x=>n.includes(normalize(x))));
+  return {ok,label:tr(c.label,locale())};
+ });
+ const points=rows.filter(x=>x.ok).length,total=rows.length;
+ return {rows,points,total,ok:points>=Math.max(1,Math.ceil(total*.75))};
+}
+function grade(q,value){
+ if(q.kind==='rubric')return rubricCheck(q,value);
+ const ok=q.accept.some(x=>normalize(x)===normalize(value));
+ return {ok,points:ok?1:0,total:1,expected:bestAnswer(q,value)};
+}
+function categoryScoreKey(group){
+ const es=UI.es.topics[group]||group;
+ return 'Examen · '+es;
+}
+function record(q,value,result){
+ if(typeof S==='undefined')return;
+ S.answers=(Number(S.answers)||0)+1;
+ S.streak=(Number(S.streak)||0)+1;
+ if(result.ok)S.correct=(Number(S.correct)||0)+1;
+ const p=promptText(q,locale());
+ const wrong=S.wrong||(S.wrong=[]);
+ if(result.ok)S.wrong=wrong.filter(w=>!(w.type==='question'&&w.studyType==='exam-style'&&w.p===p));
+ else{
+  const c=q.kind==='rubric'?q.model:(result.expected||q.accept[0]||'');
+  const existing=wrong.find(w=>w.type==='question'&&w.studyType==='exam-style'&&w.p===p);
+  const item={type:'question',studyType:'exam-style',p:p,c:c,a:value||UI[locale()].skipped,why:tr(q.why,locale())};
+  if(existing)Object.assign(existing,item);else wrong.push(item);
+ }
+ if(typeof window.save==='function')window.save();
+ if(typeof window.updateScore==='function')window.updateScore(categoryScoreKey(q.group),result.points,result.total,Number(q.chapter)||undefined);
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function feedbackHTML(q,value,r,l){
+ const t=UI[l],why=tr(q.why,l);
+ if(q.kind==='rubric'){
+  const status=r.ok?t.correct:t.review;
+  const rows=r.rows.map(x=>'<li class="'+(x.ok?'exam-met':'exam-miss')+'">'+(x.ok?'✓ ':'✗ ')+esc(x.label)+'</li>').join('');
+  return '<p><b class="'+(r.ok?'ok':'no')+'">'+status+' · '+r.points+'/'+r.total+' '+t.criteria.toLocaleLowerCase(l)+'</b></p><ul class="exam-checks">'+rows+'</ul><p><b>'+t.model+':</b><br><span lang="fi">'+esc(q.model)+'</span></p><p class="sub">'+why+'</p>';
+ }
+ const expected=r.expected||q.accept[0]||'';
+ if(r.ok)return '<p><b class="ok">✓ '+t.correct+'</b></p><p><b>'+t.expected+':</b> <span lang="fi">'+esc(expected)+'</span></p><p class="sub"><b>'+t.why+':</b> '+esc(why)+'</p>';
+ const diff=editDistance(value,expected);
+ return '<p><b class="no">✗ '+t.review+'</b></p><p class="sub">'+t.typed+':</p><div class="exam-diff" lang="fi">'+diff.answer+'</div><p class="sub">'+t.expected+':</p><div class="exam-diff" lang="fi">'+diff.expected+'</div><p><b>'+t.expected+':</b> <span lang="fi">'+esc(expected)+'</span></p><p class="sub"><b>'+t.why+':</b> '+esc(why)+'</p>';
+}
+function setProgress(){
+ const bar=document.querySelector('#exam .progress span');
+ if(bar){
+  const pct=runMode==='mock'&&mockTasks.length?Math.round(mockIndex/mockTasks.length*100):100;
+  bar.style.width=pct+'%';
+ }
+}
+function renderTask(){
+ const l=locale(),t=UI[l],q=activeTask;
+ if(!q)return;
+ const index=runMode==='mock'?mockIndex+1:practiceNumber;
+ const total=runMode==='mock'?mockTasks.length:null;
+ const heading=runMode==='mock'?t.question+' '+index+' '+t.of+' '+total:t.practiceNumber+' '+index;
+ const result=lastResult;
+ const input=esc(answerText);
+ const text='<div class="progress"><span></span></div><div class="card exam-question"><div class="head"><div class="eyebrow">'+heading+'</div><span class="sub">'+esc(groupText(q,l))+' · '+t.chapterWord+' '+esc(q.chapter)+'</span></div><div class="prompt" id="examPrompt"></div><div class="exam-answer-wrap"><textarea class="exam-answer" id="examAnswer" placeholder="'+t.answer+'" aria-label="'+t.answer+'" '+(result?'disabled':'')+'>'+input+'</textarea></div><div class="controls exam-controls"><button class="btn primary" id="examCheck" onclick="checkExamAnswer()">'+(q.kind==='rubric'?t.criteria:t.check)+'</button><button class="btn" id="examSkip" onclick="skipExamTask()">'+t.skip+'</button><button class="btn primary" id="examNext" onclick="nextExamTask()">'+(runMode==='mock'?t.next:t.newPractice)+'</button><button class="btn" id="examExit" onclick="exitExam()">'+t.exit+'</button></div><div class="feedback exam-feedback" id="examFeedback" aria-live="polite"></div></div>';
+ document.getElementById('exam').innerHTML=text;
+ document.getElementById('examPrompt').textContent=promptText(q,l);
+ document.getElementById('examAnswer').oninput=e=>{answerText=e.target.value};
+ document.getElementById('examAnswer').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();window.checkExamAnswer()}};
+ document.getElementById('examCheck').style.display=result?'none':'inline-block';
+ document.getElementById('examSkip').style.display=result?'none':'inline-block';
+ document.getElementById('examNext').style.display=result?'inline-block':'none';
+ document.getElementById('examExit').style.display=runMode==='mock'?'inline-block':'none';
+ document.querySelector('#exam .progress span').style.width=(runMode==='mock'&&mockTasks.length?Math.round(mockIndex/mockTasks.length*100):100)+'%';
+ if(result)document.getElementById('examFeedback').innerHTML=feedbackHTML(q,result.answer,result,locale());
+}
+function currentPool(){
+ const f=getFilters();return filterTasks(f.chapter,f.topic);
+}
+function chooseOne(pool,avoid){
+ const choices=pool.filter(x=>!avoid||x.id!==avoid.id);
+ const list=choices.length?choices:pool;
+ return list[Math.floor(Math.random()*list.length)];
+}
+function startExamPractice(){
+ const pool=currentPool(),t=UI[locale()];
+ if(!pool.length){renderStart();const box=document.getElementById('exam');box.insertAdjacentHTML('beforeend','<p class="feedback no">'+t.noQuestions+'</p>');return}
+ runMode='practice';practiceNumber=1;activeTask=chooseOne(pool);answerText='';lastResult=null;renderTask();
+}
+function createMock(pool,chapter,topic){
+ if(chapter!=='*'||topic!=='*')return shuffle(pool).slice(0,20);
+ const quota=[['vocab',2],['conversation',3],['verbs',4],['negative',2],['yesno',2],['cases',3],['time',2],['texts',1],['writing',1]];
+ const chosen=[];
+ quota.forEach(([g,n])=>chosen.push(...shuffle(pool.filter(q=>q.group===g)).slice(0,n)));
+ const used=new Set(chosen.map(q=>q.id));
+ if(chosen.length<20)chosen.push(...shuffle(pool.filter(q=>!used.has(q.id))).slice(0,20-chosen.length));
+ return shuffle(chosen).slice(0,20);
+}
+function startExam(){
+ const f=getFilters(),pool=filterTasks(f.chapter,f.topic),t=UI[locale()];
+ if(!pool.length){renderStart();document.getElementById('exam').insertAdjacentHTML('beforeend','<p class="feedback no">'+t.noQuestions+'</p>');return}
+ mockTasks=createMock(pool,f.chapter,f.topic);
+ if(!mockTasks.length){renderStart();return}
+ runMode='mock';mockIndex=0;mockOutcomes=[];activeTask=mockTasks[0];answerText='';lastResult=null;renderTask();
+}
+function checkExamAnswer(forceSkip){
+ if(!activeTask||lastResult)return;
+ const value=forceSkip?'':(document.getElementById('examAnswer')?.value||'').trim();
+ if(!forceSkip&&!value)return;
+ answerText=value;
+ const result=grade(activeTask,value);
+ result.answer=value;lastResult=result;
+ record(activeTask,value,result);
+ if(runMode==='mock')mockOutcomes.push({group:activeTask.group,ok:result.ok,points:result.points,total:result.total});
+ renderTask();
+}
+function skipExamTask(){
+ if(runMode==='mock'){checkExamAnswer(true);return}
+ nextExamTask();
+}
+function nextExamTask(){
+ if(runMode==='mock'){
+  mockIndex++;
+  if(mockIndex>=mockTasks.length){finishExam();return}
+  activeTask=mockTasks[mockIndex];
+ }else{
+  practiceNumber++;
+  activeTask=chooseOne(currentPool(),activeTask);
+  if(!activeTask){renderStart();return}
+ }
+ answerText='';lastResult=null;renderTask();
+}
+function finishExam(){
+ const t=UI[locale()],total=mockTasks.length,correct=mockOutcomes.filter(x=>x.ok).length,pct=total?Math.round(correct/total*100):0;
+ if(typeof S!=='undefined'){S.best=Math.max(Number(S.best)||0,pct);if(typeof window.save==='function')window.save()}
+ const counts={};
+ mockOutcomes.forEach(x=>{const c=counts[x.group]||(counts[x.group]={ok:0,n:0,points:0,total:0});c.n++;if(x.ok)c.ok++;c.points+=x.points;c.total+=x.total});
+ const summary=Object.keys(counts).map(g=>'<li>'+esc(UI[locale()].topics[g])+': '+counts[g].ok+'/'+counts[g].n+'</li>').join('');
+ const best=typeof S==='undefined'?pct:(S.best||pct);
+ document.getElementById('exam').innerHTML='<div class="card result exam-result"><div class="big">'+pct+'%</div><h2>'+t.finishTitle+'</h2><p>'+t.score+': '+correct+' '+t.of+' '+total+' '+t.correctCount+'.</p><p>'+t.best+': '+best+'%</p><ul class="exam-checks">'+summary+'</ul><button class="btn primary" onclick="startExam()">'+t.again+'</button> <button class="btn" onclick="show(\'fallos\')">'+t.reviewMistakes+'</button> <button class="btn" onclick="renderExamStart()">'+t.back+'</button></div>';
+ runMode='result';
+}
+function exitExam(){runMode='start';lastResult=null;answerText='';renderStart()}
+function onFilterChange(){renderStart()}
+function onLanguageChange(){
+ if(runMode==='start'||runMode==='result')renderStart();
+ else renderTask();
+}
+function renderExamStart(){runMode='start';renderStart()}
+const oldShow=window.show;
+if(oldShow&&!oldShow.__examPracticeFix){
+ const fn=function(id){const result=oldShow.apply(this,arguments);if(id==='examen'){if(runMode==='start'||runMode==='result')renderStart();else renderTask()}return result};
+ fn.__examPracticeFix=true;window.show=fn;
+}
+const oldSet=window.setLanguage;
+if(oldSet&&!oldSet.__examPracticeFix){
+ const fn=function(l){const result=oldSet.apply(this,arguments);onLanguageChange();return result};
+ fn.__examPracticeFix=true;window.setLanguage=fn;
+ const select=document.getElementById('uilang');
+ if(select)select.onchange=()=>window.setLanguage(select.value);
+}
+window.startExam=startExam;
+window.startExamPractice=startExamPractice;
+window.checkExamAnswer=checkExamAnswer;
+window.skipExamTask=skipExamTask;
+window.nextExamTask=nextExamTask;
+window.exitExam=exitExam;
+window.renderExamStart=renderExamStart;
+window.suomiExamQuestionBank={questions:BANK.length,byGroup:Object.fromEntries(GROUPS.map(g=>[g,BANK.filter(q=>q.group===g).length])),verbTypes:types,timeQuestions:times.length};
+const style=document.createElement('style');
+style.textContent='#examen .exam-filter{display:flex;align-items:center;gap:7px;font-size:11px;color:#666;flex-wrap:wrap}#examen .exam-start{max-width:900px;margin:8px auto}#examen .exam-start p{line-height:1.6}#examen .exam-question{max-width:900px;margin:0 auto}#examen .exam-answer{display:block;width:100%;min-height:112px;padding:12px;border:1px solid #ccc;border-radius:8px;font:14px Arial,sans-serif;resize:vertical}#examen .exam-answer:disabled{background:#fafafa}#examen .exam-feedback{font-weight:normal;line-height:1.55;min-height:28px}#examen .exam-feedback p{margin:8px 0}#examen .exam-diff{font-family:monospace;white-space:pre-wrap;font-size:14px;line-height:1.8;margin:3px 0 7px}#examen .exam-checks{line-height:1.7;text-align:left}#examen .exam-met{color:#315f28}#examen .exam-miss{color:#963d35}#examen .exam-result .exam-checks{display:inline-block}#examen .exam-controls{margin-top:12px}@media(max-width:600px){#examen .exam-filter{width:100%}#examen .exam-filter select{flex:1;min-width:120px}#examen .exam-controls .btn{flex:1}}';
+document.head.appendChild(style);
+window.suomiExamQuestionBank={questions:BANK.length,byGroup:Object.fromEntries(GROUPS.map(g=>[g,BANK.filter(q=>q.group===g).length])),verbTypes:types,timeQuestions:times.length};
+})();
+
+</script>
+</body></html>
 
