@@ -1863,7 +1863,7 @@ function assess(topicId,value,l=locale()){
   checks=[n.includes('suomessa')&&n.includes('lounaalla'),n.includes('syön')&&foodCount>=2,n.includes('juon')&&hasAny(['vettä','maitoa']),hasAny(['yleensä','joskus','myös']),hasAny(['hyvää','terveellistä','pidän','suomalaisesta ruoasta'])];
  }else{
   const kin=['äiti','isä','sisko','veli'].filter(w=>n.includes(w)).length;
-  checks=[hasAny(['minulla on','perheessäni','perheeseeni kuuluu']),kin>=2,hasAny(['insinööri','toimistotyöntekijä','sairaanhoitaja']),hasAny(['äitini','isäni','siskoni','perheeni']),((n.includes('asuu')||n.includes('asuvat'))&&hasAny(['espanjassa','suomessa','ruotsissa','saksassa','ranskassa','espanjaa','suomea','englantia','ruotsia','saksaa'])),hasAny(['mukava','tärkeä','tärkeitä','rakastan'])];
+  checks=[hasAny(['minulla on','perheessäni','perheeseeni kuuluu']),kin>=2,hasAny(['insinööri','toimistotyöntekijä','sairaanhoitaja']),hasAny(['äitini','isäni','siskoni','perheeni','minun isä','minun äiti','minun sisko','minun perhe']),((n.includes('asuu')||n.includes('asuvat'))&&hasAny(['espanjassa','suomessa','ruotsissa','saksassa','ranskassa','espanjaa','suomea','englantia','ruotsia','saksaa'])),hasAny(['mukava','tärkeä','tärkeitä','rakastan'])];
  }
  const labels=DATA[topicId].criteria.map(x=>x[l]||x.es),items=checks.map((ok,i)=>({ok,label:labels[i]})),points=checks.filter(Boolean).length;
  return {items,points,total:checks.length,ok:points>=4};
