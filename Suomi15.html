@@ -2342,4 +2342,44 @@ if(location.hash==='#partitivo'&&window.show)window.show('partitivo');
 render();
 })();
 </script>
+
+<script>
+(function(){
+ const labels={
+  es:{inicio:'⌂ Inicio',vocab:'▤ Vocabulario',practica:'✎ Practicar',escribir:'✍ Escribir',describir:'✎ Describir',partitivo:'Aa Partitivo',conjugar:'Aa Conjugar',numeros:'# Números',examen:'◷ Examen',fallos:'↻ Fallos',notas:'▧ Notas',puntajes:'◒ Puntajes',hora:'◷ Hora'},
+  en:{inicio:'⌂ Home',vocab:'▤ Vocabulary',practica:'✎ Practice',escribir:'✍ Writing',describir:'✎ Describe',partitivo:'Aa Partitive',conjugar:'Aa Conjugation',numeros:'# Numbers',examen:'◷ Exam',fallos:'↻ Mistakes',notas:'▧ Notes',puntajes:'◒ Scores',hora:'◷ Time'},
+  de:{inicio:'⌂ Start',vocab:'▤ Wortschatz',practica:'✎ Üben',escribir:'✍ Schreiben',describir:'✎ Beschreiben',partitivo:'Aa Partitiv',conjugar:'Aa Konjugation',numeros:'# Zahlen',examen:'◷ Prüfung',fallos:'↻ Fehler',notas:'▧ Notizen',puntajes:'◒ Punkte',hora:'◷ Uhrzeit'}
+ };
+ function applyNavLabels(language){
+  const lang=labels[language]?language:(document.getElementById('uilang')?.value||'es');
+  document.querySelectorAll('#nav button[data-page]').forEach(button=>{
+   const label=labels[lang]?.[button.dataset.page];
+   if(label)button.textContent=label;
+  });
+ }
+ const select=document.getElementById('uilang');
+ const previousSetLanguage=window.setLanguage;
+ if(typeof previousSetLanguage==='function'){
+  window.setLanguage=function(language){
+   const result=previousSetLanguage.apply(this,arguments);
+   applyNavLabels(language);
+   setTimeout(()=>applyNavLabels(language),0);
+   return result;
+  };
+  if(select)select.onchange=function(){window.setLanguage(this.value)};
+ }
+ const previousShow=window.show;
+ if(typeof previousShow==='function'){
+  window.show=function(){
+   const result=previousShow.apply(this,arguments);
+   applyNavLabels(select?.value);
+   setTimeout(()=>applyNavLabels(select?.value),0);
+   return result;
+  };
+ }
+ if(select)select.addEventListener('change',()=>setTimeout(()=>applyNavLabels(select.value),0));
+ document.addEventListener('DOMContentLoaded',()=>applyNavLabels(select?.value));
+ applyNavLabels(select?.value);
+})();
+</script>
 </body></html>
