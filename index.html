@@ -1805,27 +1805,30 @@ const DATA={
  },
  family:{
   chapter:5,titleFi:'Minun perheeni',title:{es:'Mi familia',en:'My family',de:'Meine Familie'},
-  prompt:{es:'Escribe 5–6 frases sobre tu familia: quiénes la forman, dónde viven y qué sientes por ella.',en:'Write 5–6 sentences about your family: who is in it, where they live, and how you feel about them.',de:'Schreibe 5–6 Sätze über deine Familie: Wer dazugehört, wo sie wohnen und was du für sie empfindest.'},
+  prompt:{es:'Escribe 5–7 frases sobre tu familia: quiénes la forman, a qué se dedican, dónde viven, qué idioma hablan y qué sientes por ella.',en:'Write 5–7 sentences about your family: who is in it, what they do, where they live, what language they speak, and how you feel about them.',de:'Schreibe 5–7 Sätze über deine Familie: Wer dazugehört, was sie beruflich machen, wo sie wohnen, welche Sprache sie sprechen und was du für sie empfindest.'},
   criteria:[
-   {es:'Expresa posesión: Minulla on / Perheeseeni kuuluu',en:'Express possession: Minulla on / Perheeseeni kuuluu',de:'Drücke Besitz aus: Minulla on / Perheeseeni kuuluu'},
+   {es:'Expresa posesión: Minulla on / Perheessäni on / Perheeseeni kuuluu',en:'Express possession: Minulla on / Perheessäni on / Perheeseeni kuuluu',de:'Drücke Zugehörigkeit aus: Minulla on / Perheessäni on / Perheeseeni kuuluu'},
    {es:'Nombra al menos dos familiares',en:'Name at least two family members',de:'Nenne mindestens zwei Familienmitglieder'},
-   {es:'Incluye una forma posesiva en -ni: äitini, isäni, perheeni…',en:'Use a possessive form in -ni: äitini, isäni, perheeni…',de:'Verwende eine Possessivform auf -ni: äitini, isäni, perheeni…'},
-   {es:'Usa asuvat para contar dónde vive la familia',en:'Use asuvat to say where the family lives',de:'Verwende asuvat, um zu sagen, wo die Familie lebt'},
-   {es:'Describe la relación: mukava, tärkeä o rakastan',en:'Describe the relationship: mukava, tärkeä or rakastan',de:'Beschreibe die Beziehung: mukava, tärkeä oder rakastan'}
+   {es:'Menciona una profesión: insinööri, toimistotyöntekijä o sairaanhoitaja',en:'Mention a job: insinööri, toimistotyöntekijä or sairaanhoitaja',de:'Nenne einen Beruf: insinööri, toimistotyöntekijä oder sairaanhoitaja'},
+   {es:'Usa sufijos posesivos: perheeni, isäni, äitini, siskoni',en:'Use possessive suffixes: perheeni, isäni, äitini, siskoni',de:'Verwende Possessivsuffixe: perheeni, isäni, äitini, siskoni'},
+   {es:'Di dónde vive la familia y qué idioma hablan',en:'Say where the family lives and what language they speak',de:'Sage, wo die Familie lebt und welche Sprache sie spricht'},
+   {es:'Expresa cariño o importancia: rakastan / tärkeitä',en:'Express love or importance: rakastan / tärkeitä',de:'Drücke Liebe oder Wichtigkeit aus: rakastan / tärkeitä'}
   ],
   patterns:[
-   {fi:'Minulla on perhe.',es:'Minulla on significa “tengo”: literalmente, “en mí hay”. Minulla lleva el caso adessivo (-lla).',en:'Minulla on means “I have”, literally “at me there is”. Minulla uses the adessive (-lla).',de:'Minulla on bedeutet „ich habe“, wörtlich „bei mir ist“. Minulla steht im Adessiv (-lla).'},
-   {fi:'Perheeseeni kuuluu…',es:'Perheeseeni = perhe + -seen (dirección/illativo) + -ni (mi). Kuuluu significa “pertenece / forma parte”.',en:'Perheeseeni combines perhe + -seen (illative) + -ni (my). Kuuluu means “belongs / is included”.',de:'Perheeseeni besteht aus perhe + -seen (Illativ) + -ni (mein). Kuuluu heißt „gehört / ist Teil von“. '},
-   {fi:'Äitini ja isäni asuvat Espanjassa.',es:'-ni significa “mi”: äitini, isäni. Asuvat es plural (“viven”); Espanjassa lleva -ssa (“en España”).',en:'-ni means “my”: äitini, isäni. Asuvat is plural (“they live”); Espanjassa ends in -ssa (“in Spain”).',de:'-ni bedeutet „mein/meine“: äitini, isäni. Asuvat ist Plural („sie wohnen“); Espanjassa endet auf -ssa („in Spanien“).'},
-   {fi:'Rakastan perhettäni.',es:'Rakastan es “quiero/amo”. Perhettäni lleva partitivo y el sufijo posesivo -ni: “a mi familia”.',en:'Rakastan means “I love”. Perhettäni combines the partitive with the possessive suffix -ni: “my family” as the object.',de:'Rakastan heißt „ich liebe“. Perhettäni verbindet den Partitiv mit dem Possessivsuffix -ni: „meine Familie“ als Objekt.'}
+   {fi:'Minulla on perhe.',es:'Minulla on significa “tengo”: literalmente, “en mí hay”.',en:'Minulla on means “I have”, literally “at me there is”.',de:'Minulla on bedeutet „ich habe“, wörtlich „bei mir ist“.'},
+   {fi:'Perheessäni on… / Perheeseeni kuuluu…',es:'Perheessäni = perheessä (“en la familia”) + -ni (“mi”). Perheeseeni kuuluu expresa “mi familia incluye”.',en:'Perheessäni means “in my family”. Perheeseeni kuuluu means “my family includes”.',de:'Perheessäni bedeutet „in meiner Familie“. Perheeseeni kuuluu heißt „zu meiner Familie gehören“.'},
+   {fi:'Isäni, äitini ja siskoni',es:'En finés escrito cuidado, añade -ni para decir “mi”: isäni, äitini, siskoni. Minun isä es coloquial; escribe isäni o minun isäni.',en:'In careful written Finnish, add -ni for “my”: isäni, äitini, siskoni. Minun isä is colloquial; write isäni or minun isäni.',de:'In sorgfältigem Schriftfinnisch steht -ni für „mein“: isäni, äitini, siskoni. Minun isä ist umgangssprachlich; schreibe isäni oder minun isäni.'},
+   {fi:'Perheeni asuu Espanjassa, ja he puhuvat espanjaa.',es:'Perheeni es singular, por eso asuu. He se refiere a los familiares y lleva puhuvat. Puhua toma el idioma en partitivo: espanjaa.',en:'Perheeni is singular, so use asuu. He refers to the family members, so use puhuvat. Puhua takes the language in the partitive: espanjaa.',de:'Perheeni steht im Singular, daher asuu. He bezieht sich auf die Familienmitglieder, daher puhuvat. Nach puhua steht die Sprache im Partitiv: espanjaa.'},
+   {fi:'Rakastan perhettäni.',es:'Rakastaa lleva objeto en partitivo: perhe → perhettä. El sufijo posesivo -ni se añade después: perhettäni.',en:'Rakastaa takes a partitive object: perhe → perhettä. Add possessive -ni after the case ending: perhettäni.',de:'Rakastaa verlangt ein Partitivobjekt: perhe → perhettä. Das Possessivsuffix -ni folgt nach der Kasusendung: perhettäni.'},
+   {fi:'He ovat minulle todella tärkeitä.',es:'Minulle significa “para mí”. Tärkeitä es el partitivo plural de tärkeä.',en:'Minulle means “to me”. Tärkeitä is the plural partitive of tärkeä.',de:'Minulle bedeutet „für mich“. Tärkeitä ist der Partitiv Plural von tärkeä.'}
   ],
   lines:[
-   {fi:'Minulla on perhe.',tr:{es:'Tengo familia.',en:'I have a family.',de:'Ich habe eine Familie.'},note:{es:'Minulla on expresa “tengo”. Literalmente: “en mí hay”. El pronombre va en adessivo, con -lla.',en:'Minulla on expresses “I have”. Literally, it means “at me there is”. The pronoun uses the adessive ending -lla.',de:'Minulla on bedeutet „ich habe“, wörtlich „bei mir ist“. Das Pronomen steht im Adessiv auf -lla.'}},
-   {fi:'Perheeseeni kuuluu äiti, isä ja yksi sisko.',tr:{es:'Mi familia está formada por mi madre, mi padre y una hermana.',en:'My family includes my mother, my father and one sister.',de:'Zu meiner Familie gehören meine Mutter, mein Vater und eine Schwester.'},note:{es:'Perheeseeni = perhe + -seen (illativo) + -ni (mi). Kuuluu significa “pertenece / forma parte de”.',en:'Perheeseeni = perhe + -seen (illative) + -ni (my). Kuuluu means “belongs / is included”.',de:'Perheeseeni = perhe + -seen (Illativ) + -ni (mein). Kuuluu bedeutet „gehört / ist Teil von“.'}},
-   {fi:'Äitini ja isäni asuvat Espanjassa.',tr:{es:'Mi madre y mi padre viven en España.',en:'My mother and father live in Spain.',de:'Meine Mutter und mein Vater wohnen in Spanien.'},note:{es:'El sufijo -ni significa “mi”: äitini, isäni. Asuvat es plural (“viven”). Espanjassa termina en -ssa: “en España”.',en:'The suffix -ni means “my”: äitini, isäni. Asuvat is plural (“they live”). Espanjassa ends in -ssa (“in Spain”).',de:'Das Suffix -ni bedeutet „mein/meine“: äitini, isäni. Asuvat steht im Plural („sie wohnen“). Espanjassa endet auf -ssa („in Spanien“).'}},
-   {fi:'Minulla on yksi sisko.',tr:{es:'Tengo una hermana.',en:'I have one sister.',de:'Ich habe eine Schwester.'},note:{es:'Repite la estructura Minulla on (“tengo”) y añade yksi (“una”) + sisko (“hermana”).',en:'Repeat Minulla on (“I have”), then add yksi (“one”) + sisko (“sister”).',de:'Wiederhole Minulla on („ich habe“) und ergänze yksi („eine“) + sisko („Schwester“).'}},
-   {fi:'Perheeni on mukava ja tärkeä minulle.',tr:{es:'Mi familia es agradable e importante para mí.',en:'My family is nice and important to me.',de:'Meine Familie ist nett und wichtig für mich.'},note:{es:'Perheeni = perhe + -ni (“mi familia”). Mukava y tärkeä describen a la familia; minulle significa “para mí”.',en:'Perheeni = perhe + -ni (“my family”). Mukava and tärkeä describe the family; minulle means “to me”.',de:'Perheeni = perhe + -ni („meine Familie“). Mukava und tärkeä beschreiben die Familie; minulle heißt „für mich“.'}},
-   {fi:'Rakastan perhettäni.',tr:{es:'Quiero a mi familia.',en:'I love my family.',de:'Ich liebe meine Familie.'},note:{es:'Rakastan es “quiero/amo”. El objeto va en partitivo: perhettäni = perhe + partitivo + sufijo -ni (“mi”).',en:'Rakastan means “I love”. The object is in the partitive: perhettäni = perhe + partitive + possessive suffix -ni (“my”).',de:'Rakastan heißt „ich liebe“. Das Objekt steht im Partitiv: perhettäni = perhe + Partitiv + Possessivsuffix -ni („mein“).'}}
+   {fi:'Minulla on perhe.',tr:{es:'Tengo una familia.',en:'I have a family.',de:'Ich habe eine Familie.'},note:{es:'Minulla on significa “tengo”, literalmente “en mí hay”.',en:'Minulla on means “I have”, literally “at me there is”.',de:'Minulla on bedeutet „ich habe“, wörtlich „bei mir ist“. '}},
+   {fi:'Minun perheessäni on isä, äiti ja yksi sisko.',tr:{es:'En mi familia hay padre, madre y una hermana.',en:'In my family there are a father, a mother and one sister.',de:'In meiner Familie gibt es einen Vater, eine Mutter und eine Schwester.'},note:{es:'Perheessäni = perheessä (“en la familia”) + -ni (“mi”). También puedes decir: Perheeseeni kuuluu isä, äiti ja sisko.',en:'Perheessäni combines perheessä (“in the family”) + -ni (“my”). You can also say: Perheeseeni kuuluu isä, äiti ja sisko.',de:'Perheessäni verbindet perheessä („in der Familie“) + -ni („mein“). Du kannst auch sagen: Perheeseeni kuuluu isä, äiti ja sisko.'}},
+   {fi:'Isäni on insinööri, äitini on toimistotyöntekijä ja siskoni on sairaanhoitaja.',tr:{es:'Mi padre es ingeniero, mi madre es oficinista y mi hermana es enfermera.',en:'My father is an engineer, my mother is an office worker, and my sister is a nurse.',de:'Mein Vater ist Ingenieur, meine Mutter ist Büroangestellte und meine Schwester ist Krankenschwester.'},note:{es:'En finés escrito cuidado, añade el sufijo posesivo -ni: isäni, äitini, siskoni. Minun isä es coloquial; en una redacción escribe isäni o minun isäni.',en:'In careful written Finnish, add the possessive suffix -ni: isäni, äitini, siskoni. Minun isä is colloquial; in a composition write isäni or minun isäni.',de:'In sorgfältigem Schriftfinnisch steht das Possessivsuffix -ni: isäni, äitini, siskoni. Minun isä ist umgangssprachlich; schreibe isäni oder minun isäni.'}},
+   {fi:'Perheeni asuu Espanjassa, ja he puhuvat espanjaa.',tr:{es:'Mi familia vive en España y hablan español.',en:'My family lives in Spain, and they speak Spanish.',de:'Meine Familie lebt in Spanien und sie sprechen Spanisch.'},note:{es:'Perheeni es sujeto singular, por eso va asuu. He se refiere a los familiares y lleva puhuvat. Puhua toma el idioma en partitivo: espanjaa.',en:'Perheeni is a singular subject, so use asuu. He refers to the family members, so use puhuvat. Puhua takes the language in the partitive: espanjaa.',de:'Perheeni ist ein Subjekt im Singular, daher asuu. He bezieht sich auf die Familienmitglieder, daher puhuvat. Nach puhua steht die Sprache im Partitiv: espanjaa.'}},
+   {fi:'Minä rakastan perhettäni.',tr:{es:'Amo a mi familia.',en:'I love my family.',de:'Ich liebe meine Familie.'},note:{es:'Rakastaa lleva objeto en partitivo: perhe → perhettä. El sufijo -ni se añade después: perhettäni. Para decir “mi familia” en finés cuidado, no escribas Minä rakastan minun perhettä; escribe Minä rakastan perhettäni.',en:'Rakastaa takes a partitive object: perhe → perhettä. Add possessive -ni after the case ending: perhettäni. In careful Finnish, do not write Minä rakastan minun perhettä; write Minä rakastan perhettäni.',de:'Rakastaa verlangt ein Partitivobjekt: perhe → perhettä. Das Possessivsuffix -ni folgt nach der Kasusendung: perhettäni. Schreibe im sorgfältigen Finnisch nicht Minä rakastan minun perhettä, sondern Minä rakastan perhettäni.'}},
+   {fi:'He ovat minulle todella tärkeitä.',tr:{es:'Son muy importantes para mí.',en:'They are really important to me.',de:'Sie sind mir wirklich wichtig.'},note:{es:'Minulle significa “para mí”. Tärkeitä es el partitivo plural de tärkeä; aprende la forma junto al adjetivo.',en:'Minulle means “to me”. Tärkeitä is the plural partitive of tärkeä; learn the form with the adjective.',de:'Minulle bedeutet „für mich“. Tärkeitä ist der Partitiv Plural von tärkeä; lerne die Form mit dem Adjektiv.'}}
   ]
  }
 };
@@ -1860,7 +1863,7 @@ function assess(topicId,value,l=locale()){
   checks=[n.includes('suomessa')&&n.includes('lounaalla'),n.includes('syön')&&foodCount>=2,n.includes('juon')&&hasAny(['vettä','maitoa']),hasAny(['yleensä','joskus','myös']),hasAny(['hyvää','terveellistä','pidän','suomalaisesta ruoasta'])];
  }else{
   const kin=['äiti','isä','sisko','veli'].filter(w=>n.includes(w)).length;
-  checks=[hasAny(['minulla on','perheeseeni kuuluu']),kin>=2,hasAny(['äitini','isäni','perheeni','perhettäni']),n.includes('asuvat'),hasAny(['mukava','tärkeä','rakastan'])];
+  checks=[hasAny(['minulla on','perheessäni','perheeseeni kuuluu']),kin>=2,hasAny(['insinööri','toimistotyöntekijä','sairaanhoitaja']),hasAny(['äitini','isäni','siskoni','perheeni']),((n.includes('asuu')||n.includes('asuvat'))&&hasAny(['espanjassa','suomessa','ruotsissa','saksassa','ranskassa','espanjaa','suomea','englantia','ruotsia','saksaa'])),hasAny(['mukava','tärkeä','tärkeitä','rakastan'])];
  }
  const labels=DATA[topicId].criteria.map(x=>x[l]||x.es),items=checks.map((ok,i)=>({ok,label:labels[i]})),points=checks.filter(Boolean).length;
  return {items,points,total:checks.length,ok:points>=4};
@@ -1964,5 +1967,379 @@ document.head.appendChild(style);
 })();
 
 </script>
+<script>
+(function(){
+'use strict';
+if(window.__suomiPartitiveV1)return;
+window.__suomiPartitiveV1=true;
+const WORDS=[
+['talo','casa','house','Haus','taloa','taloja','vowel','ja'],
+['auto','coche','car','Auto','autoa','autoja','vowel','ja'],
+['koulu','escuela','school','Schule','koulua','kouluja','vowel','ja'],
+['kala','pescado','fish','Fisch','kalaa','kaloja','vowel','ja'],
+['kirja','libro','book','Buch','kirjaa','kirjoja','vowel','ja'],
+['katu','calle','street','Straße','katua','katuja','vowel','ja'],
+['pöytä','mesa','table','Tisch','pöytää','pöytiä','vowel','ia'],
+['koira','perro','dog','Hund','koiraa','koiria','vowel','ia'],
+['kissa','gato','cat','Katze','kissaa','kissoja','vowel','ja'],
+['omena','manzana','apple','Apfel','omenaa','omenoita','vowel','ita'],
+['peruna','patata','potato','Kartoffel','perunaa','perunoita','vowel','ita'],
+['porkkana','zanahoria','carrot','Karotte','porkkanaa','porkkanoita','vowel','ita'],
+['tomaatti','tomate','tomato','Tomate','tomaattia','tomaatteja','i-vowel','ja'],
+['salaatti','ensalada','salad','Salat','salaattia','salaatteja','i-vowel','ja'],
+['banaani','plátano','banana','Banane','banaania','banaaneja','i-vowel','ja'],
+['ruoka','comida','food','Essen','ruokaa','ruokia','vowel','ia'],
+['leipä','pan','bread','Brot','leipää','leipiä','vowel','ia'],
+['liha','carne','meat','Fleisch','lihaa','lihoja','vowel','ja'],
+['maito','leche','milk','Milch','maitoa','maitoja','vowel','ja'],
+['vesi','agua','water','Wasser','vettä','vesiä','i-stem','ia'],
+['kahvi','café','coffee','Kaffee','kahvia','kahveja','i-vowel','ja'],
+['tee','té','tea','Tee','teetä','teitä','long','ia'],
+['mehu','zumo','juice','Saft','mehua','mehuja','vowel','ja'],
+['muna','huevo','egg','Ei','munaa','munia','vowel','ia'],
+['kananmuna','huevo','egg','Hühnerei','kananmunaa','kananmunia','vowel','ia'],
+['makkara','salchicha','sausage','Wurst','makkaraa','makkaroita','vowel','ita'],
+['juusto','queso','cheese','Käse','juustoa','juustoja','vowel','ja'],
+['sokeri','azúcar','sugar','Zucker','sokeria','sokereita','i-vowel','ita'],
+['suola','sal','salt','Salz','suolaa','suoloja','vowel','ja'],
+['mustikka','arándano','blueberry','Blaubeere','mustikkaa','mustikoita','vowel','ita'],
+['mansikka','fresa','strawberry','Erdbeere','mansikkaa','mansikoita','vowel','ita'],
+['viinirypäle','uva','grape','Weintraube','viinirypälettä','viinirypäleitä','e','ita'],
+['pähkinä','nuez','nut','Nuss','pähkinää','pähkinöitä','vowel','ita'],
+['hedelmä','fruta','fruit','Obst','hedelmää','hedelmiä','vowel','ia'],
+['puuro','gachas','porridge','Haferbrei','puuroa','puuroja','vowel','ja'],
+['ruisleipä','pan de centeno','rye bread','Roggenbrot','ruisleipää','ruisleipiä','vowel','ia'],
+['suklaa','chocolate','chocolate','Schokolade','suklaata','suklaita','long','ita'],
+['viini','vino','wine','Wein','viiniä','viinejä','i-vowel','ja'],
+['nimi','nombre','name','Name','nimeä','nimiä','i-stem','ia'],
+['kieli','idioma','language','Sprache','kieltä','kieliä','i-stem','ia'],
+['käsi','mano','hand','Hand','kättä','käsiä','i-stem','ia'],
+['lapsi','niño/niña','child','Kind','lasta','lapsia','i-stem','ia'],
+['mies','hombre','man','Mann','miestä','miehiä','consonant','ia'],
+['nainen','mujer','woman','Frau','naista','naisia','nen','ia'],
+['ystävä','amigo/a','friend','Freund/in','ystävää','ystäviä','vowel','ia'],
+['opettaja','profesor/a','teacher','Lehrer/in','opettajaa','opettajia','vowel','ia'],
+['opiskelija','estudiante','student','Student/in','opiskelijaa','opiskelijoita','vowel','ita'],
+['suomalainen','finlandés/a','Finnish person','Finne/in','suomalaista','suomalaisia','nen','ia'],
+['espanjalainen','español/a','Spanish person','Spanier/in','espanjalaista','espanjalaisia','nen','ia'],
+['ruotsalainen','sueco/a','Swedish person','Schwede/in','ruotsalaista','ruotsalaisia','nen','ia'],
+['saksalainen','alemán/a','German person','Deutsche/r','saksalaista','saksalaisia','nen','ia'],
+['maa','país','country','Land','maata','maita','long','ita'],
+['perhe','familia','family','Familie','perhettä','perheitä','e','ita'],
+['huone','habitación','room','Zimmer','huonetta','huoneita','e','ita'],
+['vene','barco','boat','Boot','venettä','veneitä','e','ita'],
+['kirje','carta','letter','Brief','kirjettä','kirjeitä','e','ita'],
+['avain','llave','key','Schlüssel','avainta','avaimia','consonant','ia'],
+['puhelin','teléfono','phone','Telefon','puhelinta','puhelimia','consonant','ia'],
+['hammas','diente','tooth','Zahn','hammasta','hampaita','consonant','ita'],
+['olut','cerveza','beer','Bier','olutta','oluita','consonant','ita'],
+['lumi','nieve','snow','Schnee','lunta','lumia','i-stem','ia'],
+['aikuinen','adulto/a','adult','Erwachsene/r','aikuista','aikuisia','nen','ia'],
+['vanhempi','progenitor/a','parent','Elternteil','vanhempaa','vanhempia','i-vowel','ia'],
+['veli','hermano','brother','Bruder','veljeä','veljiä','i-stem','ia'],
+['sisko','hermana','sister','Schwester','siskoa','siskoja','vowel','ja'],
+['äiti','madre','mother','Mutter','äitiä','äitejä','i-vowel','ja'],
+['isä','padre','father','Vater','isää','isiä','vowel','ia'],
+['tyttö','chica','girl','Mädchen','tyttöä','tyttöjä','vowel','ja'],
+['poika','chico','boy','Junge','poikaa','poikia','vowel','ia'],
+['pieni','pequeño/a','small','klein','pientä','pieniä','i-stem','ia'],
+['suuri','grande','big','groß','suurta','suuria','i-stem','ia'],
+['uusi','nuevo/a','new','neu','uutta','uusia','i-stem','ia'],
+['kukka','flor','flower','Blume','kukkaa','kukkia','vowel','ia'],
+['puu','árbol','tree','Baum','puuta','puita','long','ita'],
+['työ','trabajo','work','Arbeit','työtä','töitä','long','ita'],
+['yö','noche','night','Nacht','yötä','öitä','long','ita'],
+['kuu','luna','moon','Mond','kuuta','kuita','long','ita'],
+['päivä','día','day','Tag','päivää','päiviä','vowel','ia'],
+['viikko','semana','week','Woche','viikkoa','viikkoja','vowel','ja'],
+['kuukausi','mes','month','Monat','kuukautta','kuukausia','i-stem','ia'],
+['aika','tiempo','time','Zeit','aikaa','aikoja','vowel','ja'],
+['asia','asunto/cuestión','matter/thing','Angelegenheit','asiaa','asioita','vowel','ita'],
+['musiikki','música','music','Musik','musiikkia','musiikkeja','i-vowel','ja'],
+['elokuva','película','movie','Film','elokuvaa','elokuvia','vowel','ia'],
+['laulu','canción','song','Lied','laulua','lauluja','vowel','ja'],
+['elämä','vida','life','Leben','elämää','elämiä','vowel','ia'],
+['järvi','lago','lake','See','järveä','järviä','i-stem','ia'],
+['lehti','hoja/periódico','leaf/newspaper','Blatt/Zeitung','lehteä','lehtiä','i-stem','ia'],
+['kivi','piedra','stone','Stein','kiveä','kiviä','i-stem','ia'],
+['kylä','pueblo','village','Dorf','kylää','kyliä','vowel','ia'],
+['saari','isla','island','Insel','saarta','saaria','i-stem','ia'],
+['koti','hogar','home','Zuhause','kotia','koteja','i-vowel','ja'],
+['kauppa','tienda','shop','Geschäft','kauppaa','kauppoja','vowel','ja'],
+['ranta','playa','shore/beach','Strand','rantaa','rantoja','vowel','ja'],
+['ikkuna','ventana','window','Fenster','ikkunaa','ikkunoita','vowel','ita'],
+['ovi','puerta','door','Tür','ovea','ovia','i-stem','ia'],
+['metsä','bosque','forest','Wald','metsää','metsiä','vowel','ia'],
+['pensas','arbusto','bush','Strauch','pensasta','pensaita','consonant','ita'],
+['pilvi','nube','cloud','Wolke','pilveä','pilviä','i-stem','ia'],
+['aurinko','sol','sun','Sonne','aurinkoa','aurinkoja','vowel','ja'],
+['tähti','estrella','star','Stern','tähteä','tähtiä','i-stem','ia'],
+['sade','lluvia','rain','Regen','sadetta','sateita','e','ita'],
+['ilta','tarde','evening','Abend','iltaa','iltoja','vowel','ja'],
+['aamu','mañana','morning','Morgen','aamua','aamuja','vowel','ja'],
+['viikonloppu','fin de semana','weekend','Wochenende','viikonloppua','viikonloppuja','vowel','ja'],
+['puisto','parque','park','Park','puistoa','puistoja','vowel','ja'],
+['kartta','mapa','map','Karte','karttaa','karttoja','vowel','ja'],
+['paita','camisa','shirt','Hemd','paitaa','paitoja','vowel','ja'],
+['takki','chaqueta','jacket','Jacke','takkia','takkeja','i-vowel','ja'],
+['mekko','vestido','dress','Kleid','mekkoa','mekkoja','vowel','ja'],
+['hattu','sombrero','hat','Hut','hattua','hattuja','vowel','ja'],
+['sukka','calcetín','sock','Socke','sukkaa','sukkia','vowel','ia'],
+['villapaita','jersey','sweater','Pullover','villapaitaa','villapaitoja','vowel','ja'],
+['housut','pantalones','trousers','Hose',null,'housuja',null,'special'],
+['kengät','zapatos','shoes','Schuhe',null,'kenkiä',null,'ia'],
+['saapas','bota','boot','Stiefel','saapasta','saappaita','consonant','ita'],
+['punainen','rojo','red','rot','punaista','punaisia','nen','ia'],
+['sininen','azul','blue','blau','sinistä','sinisiä','nen','ia'],
+['vihreä','verde','green','grün','vihreää','vihreitä','vowel','ita'],
+['keltainen','amarillo','yellow','gelb','keltaista','keltaisia','nen','ia'],
+['musta','negro','black','schwarz','mustaa','mustia','vowel','ia'],
+['valkoinen','blanco','white','weiß','valkoista','valkoisia','nen','ia'],
+['harmaa','gris','gray','grau','harmaata','harmaita','vowel','ita'],
+['pinkki','rosa','pink','pink','pinkkiä','pinkkejä','vowel','ja'],
+['violetti','morado','purple','lila','violettia','violetteja','i-vowel','ja'],
+['oranssi','naranja','orange','orange','oranssia','oransseja','i-vowel','ja'],
+['ruskea','marrón','brown','braun','ruskeaa','ruskeita','vowel','ita'],
+['kaunis','bonito/a','beautiful','schön','kaunista','kauniita','consonant','ita'],
+['hyvä','bueno/a','good','gut','hyvää','hyviä','vowel','ia'],
+['huono','malo/a','bad','schlecht','huonoa','huonoja','vowel','ja'],
+['tärkeä','importante','important','wichtig','tärkeää','tärkeitä','vowel','ia'],
+['terveellinen','saludable','healthy','gesund','terveellistä','terveellisiä','nen','ia'],
+['kylmä','frío/a','cold','kalt','kylmää','kylmiä','vowel','ia'],
+['lämmin','cálido/a','warm','warm','lämmintä','lämpimiä','consonant','ia'],
+['helppo','fácil','easy','einfach','helppoa','helppoja','vowel','ja'],
+['vaikea','difícil','difficult','schwierig','vaikeaa','vaikeita','vowel','ita'],
+['pitkä','largo/a','long','lang','pitkää','pitkiä','vowel','ia'],
+['lyhyt','corto/a','short','kurz','lyhyttä','lyhyitä','consonant','ia'],
+['kallis','caro/a','expensive','teuer','kallista','kalliita','consonant','ita'],
+['halpa','barato/a','cheap','billig','halpaa','halpoja','vowel','ja'],
+['mukava','agradable','nice','nett','mukavaa','mukavia','vowel','ia'],
+['iso','grande','big','groß','isoa','isoja','vowel','ja'],
+['suomi','finés','Finnish language','Finnisch','suomea',null,'i-stem',null],
+['espanja','español','Spanish language','Spanisch','espanjaa',null,'vowel',null],
+['englanti','inglés','English language','Englisch','englantia',null,'i-vowel',null],
+['ruotsi','sueco','Swedish language','Schwedisch','ruotsia',null,'i-vowel',null],
+['saksa','alemán','German language','Deutsch','saksaa',null,'vowel',null],
+['minä','yo','I','ich','minua',null,'pronoun',null],
+['sinä','tú','you (singular)','du','sinua',null,'pronoun',null],
+['hän','él/ella','he/she','er/sie','häntä',null,'pronoun',null],
+['se','eso/él/ella','it/he/she (spoken)','es/er/sie (gesprochen)','sitä',null,'pronoun',null],
+['me','nosotros/as','we','wir',null,'meitä',null,'pronoun'],
+['te','vosotros/as','you (plural)','ihr',null,'teitä',null,'pronoun'],
+['he','ellos/as','they','sie',null,'heitä',null,'pronoun'],
+['tämä','este/a','this','dieser/diese/dieses','tätä',null,'pronoun',null],
+['nämä','estos/as','these','diese',null,'näitä',null,'pronoun'],
+['ne','esos/as','those (spoken)','die (gesprochen)',null,'niitä',null,'pronoun'],
+['joku','alguien','someone','jemand','jotakuta',null,'pronoun',null],
+['jokin','algo','something','etwas','jotakin',null,'pronoun',null],
+['nuo','aquellos/as','those','jene',null,'noita',null,'pronoun']
+].map(function(x){return {fi:x[0],es:x[1],en:x[2],de:x[3],s:x[4],p:x[5],sc:x[6],pc:x[7]};});
+const PATTERN_IDS=['s-vowel','s-consonant','s-e','s-nen','s-i-vowel','s-i-stem','s-long','s-pronoun','p-ja','p-ia','p-ita','p-special','p-pronoun'];
+const T={
+es:{
+ nav:'Aa Partitivo',title:'El partitivo en finés',intro:'Aprende cuándo se usa, cómo se forma y practica escribiendo la forma correcta de cada palabra.',
+ lesson:'Guía y ejemplos',practice:'Practicar',mode:'Forma',mixed:'Mixto',singular:'Partitivo singular',plural:'Partitivo plural',pattern:'Patrón',allPatterns:'Todos los patrones',newWord:'Nueva palabra →',hint:'Ver pista',hideHint:'Ocultar pista',check:'Corregir',next:'Siguiente palabra →',retry:'Intentar otra vez',answer:'Escribe aquí la forma partitiva…',word:'Palabra',meaning:'Significado',questionS:'Escribe el partitivo singular de',questionP:'Escribe el partitivo plural de',score:'Aciertos',review:'Por repasar',source:'Modelo',correct:'¡Correcto!',wrong:'Revisa la forma resaltada. Mira los cambios carácter por carácter.',expected:'Forma esperada',empty:'Escribe una respuesta antes de corregir.',none:'No hay palabras para este filtro. Elige otro patrón.',letters:'El corrector ignora mayúsculas y puntuación, pero conserva ä y ö: son letras distintas de a y o.',bank:'Banco de palabras',showBank:'Ver todas las palabras y sus formas',base:'Forma base',singularForm:'Singular',pluralForm:'Plural',type:'Familia de forma',usesTitle:'Cuándo se usa el partitivo',formsTitle:'Cómo se forma el singular',pluralTitle:'Formas del plural',familyTitle:'En una descripción de tu familia',familyNote:'En un examen, usa la forma escrita cuidada. Perheessäni significa “en mi familia”; perheeseeni kuuluu significa “mi familia incluye”. Posesión estándar: perheeni, isäni, äitini y siskoni. Rakastaa lleva objeto partitivo; perhettäni combina perhettä + el sufijo posesivo -ni. También puedes decir Rakastan perhettä si el contexto deja claro de quién hablas. Evita Minä rakastan minun perhettä en una redacción formal.',introUses:[
+ {fi:'Juon kahvia ja syön leipää.',es:'Con bebida o comida sin cantidad exacta: “bebo algo de café y como algo de pan”.',en:'For food or drink with no exact amount: “I drink some coffee and eat some bread”.',de:'Bei einer unbestimmten Menge von Essen oder Trinken: „Ich trinke etwas Kaffee und esse etwas Brot.“'},
+ {fi:'Luen kirjaa.',es:'Objeto de una acción en curso o sin resultado delimitado: estoy leyendo un libro, sin decir que lo termino.',en:'Object of an ongoing or unbounded action: I am reading a book, without saying I finish it.',de:'Objekt einer laufenden oder nicht abgeschlossenen Handlung: Ich lese gerade ein Buch, ohne zu sagen, dass ich es beende.'},
+ {fi:'En juo maitoa.',es:'En una oración negativa, el objeto va en partitivo: no bebo leche.',en:'In a negative sentence, the object takes the partitive: I do not drink milk.',de:'In einem verneinten Satz steht das Objekt im Partitiv: Ich trinke keine Milch.'},
+ {fi:'Kolme omenaa. Pöydällä on omenoita.',es:'Después de números mayores que uno: kolme omenaa. También para una cantidad no especificada: hay manzanas sobre la mesa.',en:'After numbers greater than one: kolme omenaa. It also expresses an unspecified quantity: there are some apples on the table.',de:'Nach Zahlen größer als eins: kolme omenaa. Auch bei einer unbestimmten Menge: Auf dem Tisch liegen Äpfel.'},
+ {fi:'Puhumme espanjaa. Rakastan perhettäni.',es:'Algunos verbos rigen partitivo, como puhua (hablar) y rakastaa (amar). Aprende el caso junto con cada verbo.',en:'Some verbs take a partitive object, including puhua (speak) and rakastaa (love). Learn the case with each verb.',de:'Einige Verben verlangen ein Partitivobjekt, darunter puhua (sprechen) und rakastaa (lieben). Lerne den Kasus mit dem Verb.'},
+ {fi:'Hyvää päivää! He ovat minulle todella tärkeitä.',es:'También aparece en expresiones fijas y en algunos atributos: hyvää päivää; tärkeitä es el plural partitivo de tärkeä.',en:'It also appears in fixed expressions and some predicates: hyvää päivää; tärkeitä is the plural partitive of tärkeä.',de:'Es steht auch in festen Wendungen und bestimmten Prädikativen: hyvää päivää; tärkeitä ist der Partitiv Plural von tärkeä.'}
+],
+singularRules:[
+ {fi:'talo → taloa · pöytä → pöytää',es:'Añade -a/-ä tras una vocal. La armonía vocálica decide la vocal final: a, o, u favorecen a; ä, ö, y favorecen ä. Si solo hay e/i, aprende la armonía de la palabra.',en:'Add -a/-ä after a vowel. Vowel harmony selects the ending: a, o, u favour a; ä, ö, y favour ä. With only e/i, learn the word’s harmony.',de:'Nach einem Vokal kommt -a/-ä. Die Vokalharmonie bestimmt den Endvokal: a, o, u begünstigen a; ä, ö, y begünstigen ä. Bei nur e/i lernt man die Vokalharmonie des Wortes.'},
+ {fi:'avain → avainta · mies → miestä · maa → maata',es:'Añade normalmente -ta/-tä tras consonante o vocal doble. Algunas raíces cambian; conserva la forma fuerte en patrones como kuppi → kuppia.',en:'Usually add -ta/-tä after a consonant or two vowels. Some stems change; keep the strong grade in patterns such as kuppi → kuppia.',de:'Nach einem Konsonanten oder zwei Vokalen folgt meist -ta/-tä. Manche Stämme ändern sich; bei Mustern wie kuppi → kuppia bleibt die starke Stufe.'},
+ {fi:'huone → huonetta · perhe → perhettä',es:'Las palabras acabadas en -e suelen formar el singular con -tta/-ttä.',en:'Words ending in -e commonly form the singular with -tta/-ttä.',de:'Wörter auf -e bilden den Singular häufig mit -tta/-ttä.'},
+ {fi:'nainen → naista · suomalainen → suomalaista',es:'En muchas palabras acabadas en -nen, cambia -nen por -s- y añade -ta/-tä: -nen → -sta/-stä.',en:'In many words ending in -nen, replace -nen with -s- and add -ta/-tä: -nen → -sta/-stä.',de:'Bei vielen Wörtern auf -nen wird -nen durch -s- ersetzt und -ta/-tä angefügt: -nen → -sta/-stä.'},
+ {fi:'kahvi → kahvia · nimi → nimeä · vesi → vettä',es:'Las palabras en -i pertenecen a varias familias. Algunas mantienen la raíz y toman -a/-ä; otras cambian la raíz. Aprende cada palabra con su partitivo.',en:'Words ending in -i belong to several groups. Some keep the stem and take -a/-ä; others change the stem. Learn each word with its partitive.',de:'Wörter auf -i gehören zu mehreren Gruppen. Manche behalten den Stamm und nehmen -a/-ä; andere ändern den Stamm. Lerne jedes Wort mit seinem Partitiv.'},
+ {fi:'minä → minua · sinä → sinua · hän → häntä',es:'Los pronombres tienen formas propias: no se forman añadiendo mecánicamente una terminación al nominativo.',en:'Pronouns have their own forms; do not make them by mechanically adding an ending to the nominative.',de:'Pronomen haben eigene Formen. Hänge nicht einfach mechanisch eine Endung an den Nominativ an.'}
+],
+pluralRules:[
+ {fi:'talo → taloja · kirja → kirjoja',es:'Final frecuente -ja/-jä. A veces cambia la raíz: kirja → kirjoja. La armonía vocálica sigue aplicándose.',en:'A common ending is -ja/-jä. The stem sometimes changes: kirja → kirjoja. Vowel harmony still applies.',de:'Eine häufige Endung ist -ja/-jä. Manchmal ändert sich der Stamm: kirja → kirjoja. Die Vokalharmonie gilt weiterhin.'},
+ {fi:'kivi → kiviä · ystävä → ystäviä',es:'Otro patrón frecuente es -ia/-iä. Se usa una vocal armónica y, a menudo, la raíz plural cambia.',en:'Another common pattern is -ia/-iä. Choose the harmonious vowel; the plural stem often changes.',de:'Ein weiteres häufiges Muster ist -ia/-iä. Wähle den harmonierenden Vokal; oft ändert sich der Pluralstamm.'},
+ {fi:'huone → huoneita · omena → omenoita',es:'En muchas palabras aparece -ita/-itä. La forma plural puede cambiar bastante respecto a la base.',en:'Many words use -ita/-itä. The plural form can differ considerably from the base form.',de:'Viele Wörter verwenden -ita/-itä. Die Pluralform kann sich deutlich von der Grundform unterscheiden.'},
+ {fi:'lapsi → lapsia · hammas → hampaita · maa → maita',es:'Hay cambios de raíz y formas especiales. No existe una única regla que permita adivinar todos los plurales: practica la pareja base → partitivo.',en:'Some forms have stem changes or special patterns. There is no single rule that predicts every plural: practise each base → partitive pair.',de:'Manche Formen haben Stammwechsel oder besondere Muster. Es gibt keine Regel, die jeden Plural vorhersagt: Übe jedes Paar Grundform → Partitiv.'}
+],
+familyLines:[
+ {fi:'Minulla on perhe.',en:'I have a family.',de:'Ich habe eine Familie.',es:'Tengo una familia.',noteEs:'Minulla on significa “tengo”, literalmente “en mí hay”.',noteEn:'Minulla on means “I have”, literally “at me there is”.',noteDe:'Minulla on bedeutet „ich habe“, wörtlich „bei mir ist“.',sc:'vowel'},
+ {fi:'Minun perheessäni on isä, äiti ja yksi sisko.',en:'In my family there are a father, a mother and one sister.',de:'In meiner Familie gibt es einen Vater, eine Mutter und eine Schwester.',es:'En mi familia hay padre, madre y una hermana.',noteEs:'Perheessäni = perheessä (“en la familia”) + -ni (“mi”). También puedes decir: Perheeseeni kuuluu isä, äiti ja sisko.',noteEn:'Perheessäni combines perheessä (“in the family”) + -ni (“my”). You can also say: Perheeseeni kuuluu isä, äiti ja sisko.',noteDe:'Perheessäni verbindet perheessä („in der Familie“) + -ni („mein“). Du kannst auch sagen: Perheeseeni kuuluu isä, äiti ja sisko.',sc:'vowel'},
+ {fi:'Isäni on insinööri, äitini on toimistotyöntekijä ja siskoni on sairaanhoitaja.',en:'My father is an engineer, my mother is an office worker, and my sister is a nurse.',de:'Mein Vater ist Ingenieur, meine Mutter ist Büroangestellte und meine Schwester ist Krankenschwester.',es:'Mi padre es ingeniero, mi madre es oficinista y mi hermana es enfermera.',noteEs:'En finés escrito cuidado, añade el sufijo posesivo -ni: isäni, äitini, siskoni. Minun isä es coloquial; en una redacción escribe isäni o minun isäni.',noteEn:'In careful written Finnish, add the possessive suffix -ni: isäni, äitini, siskoni. Minun isä is colloquial; in a composition write isäni or minun isäni.',noteDe:'In sorgfältigem Schriftfinnisch steht das Possessivsuffix -ni: isäni, äitini, siskoni. Minun isä ist umgangssprachlich; schreibe isäni oder minun isäni.',sc:'vowel'},
+ {fi:'Perheeni asuu Espanjassa, ja he puhuvat espanjaa.',en:'My family lives in Spain, and they speak Spanish.',de:'Meine Familie lebt in Spanien und sie sprechen Spanisch.',es:'Mi familia vive en España y hablan español.',noteEs:'Perheeni es sujeto singular, por eso va asuu. He se refiere a los familiares y lleva puhuvat. Puhua toma el idioma en partitivo: espanjaa.',noteEn:'Perheeni is a singular subject, so use asuu. He refers to the family members, so use puhuvat. Puhua takes the language in the partitive: espanjaa.',noteDe:'Perheeni ist ein Subjekt im Singular, daher asuu. He bezieht sich auf die Familienmitglieder, daher puhuvat. Nach puhua steht die Sprache im Partitiv: espanjaa.',sc:'vowel'},
+ {fi:'Minä rakastan perhettäni.',en:'I love my family.',de:'Ich liebe meine Familie.',es:'Amo a mi familia.',noteEs:'Rakastaa lleva objeto en partitivo: perhe → perhettä. El sufijo -ni se añade después: perhettäni. Para decir “mi familia” en finés cuidado, evita Minä rakastan minun perhettä.',noteEn:'Rakastaa takes a partitive object: perhe → perhettä. Add possessive -ni after the case ending: perhettäni. In careful Finnish, avoid Minä rakastan minun perhettä.',noteDe:'Rakastaa verlangt ein Partitivobjekt: perhe → perhettä. Das Possessivsuffix -ni kommt nach der Kasusendung: perhettäni. Im sorgfältigen Finnisch vermeide Minä rakastan minun perhettä.',sc:'e'},
+ {fi:'He ovat minulle todella tärkeitä.',en:'They are really important to me.',de:'Sie sind mir wirklich wichtig.',es:'Son muy importantes para mí.',noteEs:'Minulle significa “para mí”. Tärkeitä es el partitivo plural de tärkeä; aprende esta forma junto al adjetivo.',noteEn:'Minulle means “to me”. Tärkeitä is the plural partitive of tärkeä; learn this form with the adjective.',noteDe:'Minulle bedeutet „für mich“. Tärkeitä ist der Partitiv Plural von tärkeä; lerne diese Form mit dem Adjektiv.',sc:'vowel'}
+]
+},
+en:{
+ nav:'Aa Partitive',title:'The Finnish partitive',intro:'Learn when it is used, how to form it, and practise writing the correct form of each word.',
+ lesson:'Guide and examples',practice:'Practice',mode:'Form',mixed:'Mixed',singular:'Singular partitive',plural:'Plural partitive',pattern:'Pattern',allPatterns:'All patterns',newWord:'New word →',hint:'Show hint',hideHint:'Hide hint',check:'Check',next:'Next word →',retry:'Try again',answer:'Type the partitive form…',word:'Word',meaning:'Meaning',questionS:'Write the singular partitive of',questionP:'Write the plural partitive of',score:'Correct',review:'To review',source:'Model',correct:'Correct!',wrong:'Review the highlighted form. Compare the characters carefully.',expected:'Expected form',empty:'Type an answer before checking.',none:'No words match this filter. Choose another pattern.',letters:'The checker ignores capitals and punctuation, but keeps ä and ö: they are different letters from a and o.',bank:'Word bank',showBank:'See all words and their forms',base:'Base form',singularForm:'Singular',pluralForm:'Plural',type:'Form family',usesTitle:'When the partitive is used',formsTitle:'How to form the singular',pluralTitle:'Plural forms',familyTitle:'In a family description',familyNote:'In an exam, use careful written Finnish. Perheessäni means “in my family”; perheeseeni kuuluu means “my family includes”. Standard possessive forms: perheeni, isäni, äitini and siskoni. Rakastaa takes a partitive object; perhettäni combines perhettä + possessive -ni. You can also say Rakastan perhettä if the context makes clear whose family you mean. Avoid Minä rakastan minun perhettä in formal writing.',introUses:[
+ {fi:'Juon kahvia ja syön leipää.',es:'Para comida o bebida sin cantidad exacta: “bebo algo de café y como algo de pan”.',en:'For food or drink with no exact amount: “I drink some coffee and eat some bread”.',de:'Bei einer unbestimmten Menge von Essen oder Trinken: „Ich trinke etwas Kaffee und esse etwas Brot.“'},
+ {fi:'Luen kirjaa.',es:'Objeto de una acción en curso o sin resultado delimitado: estoy leyendo un libro, sin decir que lo termino.',en:'Object of an ongoing or unbounded action: I am reading a book, without saying I finish it.',de:'Objekt einer laufenden oder nicht abgeschlossenen Handlung: Ich lese gerade ein Buch, ohne zu sagen, dass ich es beende.'},
+ {fi:'En juo maitoa.',es:'En una oración negativa, el objeto va en partitivo: no bebo leche.',en:'In a negative sentence, the object takes the partitive: I do not drink milk.',de:'In einem verneinten Satz steht das Objekt im Partitiv: Ich trinke keine Milch.'},
+ {fi:'Kolme omenaa. Pöydällä on omenoita.',es:'Después de números mayores que uno: kolme omenaa. También para una cantidad no especificada: hay manzanas sobre la mesa.',en:'After numbers greater than one: kolme omenaa. It also expresses an unspecified quantity: there are some apples on the table.',de:'Nach Zahlen größer als eins: kolme omenaa. Auch bei einer unbestimmten Menge: Auf dem Tisch liegen Äpfel.'},
+ {fi:'Puhumme espanjaa. Rakastan perhettäni.',es:'Algunos verbos rigen partitivo, como puhua (hablar) y rakastaa (amar). Aprende el caso junto con cada verbo.',en:'Some verbs take a partitive object, including puhua (speak) and rakastaa (love). Learn the case with each verb.',de:'Einige Verben verlangen ein Partitivobjekt, darunter puhua (sprechen) und rakastaa (lieben). Lerne den Kasus mit dem Verb.'},
+ {fi:'Hyvää päivää! He ovat minulle todella tärkeitä.',es:'También aparece en expresiones fijas y en algunos atributos: hyvää päivää; tärkeitä es el plural partitivo de tärkeä.',en:'It also appears in fixed expressions and some predicates: hyvää päivää; tärkeitä is the plural partitive of tärkeä.',de:'Es steht auch in festen Wendungen und bestimmten Prädikativen: hyvää päivää; tärkeitä ist der Partitiv Plural von tärkeä.'}
+],
+singularRules:[
+ {fi:'talo → taloa · pöytä → pöytää',es:'Añade -a/-ä tras una vocal. La armonía vocálica decide la vocal final: a, o, u favorecen a; ä, ö, y favorecen ä. Si solo hay e/i, aprende la armonía de la palabra.',en:'Add -a/-ä after a vowel. Vowel harmony selects the ending: a, o, u favour a; ä, ö, y favour ä. With only e/i, learn the word’s harmony.',de:'Nach einem Vokal kommt -a/-ä. Die Vokalharmonie bestimmt den Endvokal: a, o, u begünstigen a; ä, ö, y begünstigen ä. Bei nur e/i lernt man die Vokalharmonie des Wortes.'},
+ {fi:'avain → avainta · mies → miestä · maa → maata',es:'Añade normalmente -ta/-tä tras consonante o vocal doble. Algunas raíces cambian; conserva la forma fuerte en patrones como kuppi → kuppia.',en:'Usually add -ta/-tä after a consonant or two vowels. Some stems change; keep the strong grade in patterns such as kuppi → kuppia.',de:'Nach einem Konsonanten oder zwei Vokalen folgt meist -ta/-tä. Manche Stämme ändern sich; bei Mustern wie kuppi → kuppia bleibt die starke Stufe.'},
+ {fi:'huone → huonetta · perhe → perhettä',es:'Las palabras acabadas en -e suelen formar el singular con -tta/-ttä.',en:'Words ending in -e commonly form the singular with -tta/-ttä.',de:'Wörter auf -e bilden den Singular häufig mit -tta/-ttä.'},
+ {fi:'nainen → naista · suomalainen → suomalaista',es:'En muchas palabras acabadas en -nen, cambia -nen por -s- y añade -ta/-tä: -nen → -sta/-stä.',en:'In many words ending in -nen, replace -nen with -s- and add -ta/-tä: -nen → -sta/-stä.',de:'Bei vielen Wörtern auf -nen wird -nen durch -s- ersetzt und -ta/-tä angefügt: -nen → -sta/-stä.'},
+ {fi:'kahvi → kahvia · nimi → nimeä · vesi → vettä',es:'Las palabras en -i pertenecen a varias familias. Algunas mantienen la raíz y toman -a/-ä; otras cambian la raíz. Aprende cada palabra con su partitivo.',en:'Words ending in -i belong to several groups. Some keep the stem and take -a/-ä; others change the stem. Learn each word with its partitive.',de:'Wörter auf -i gehören zu mehreren Gruppen. Manche behalten den Stamm und nehmen -a/-ä; andere ändern den Stamm. Lerne jedes Wort mit seinem Partitiv.'},
+ {fi:'minä → minua · sinä → sinua · hän → häntä',es:'Los pronombres tienen formas propias: no se forman añadiendo mecánicamente una terminación al nominativo.',en:'Pronouns have their own forms; do not make them by mechanically adding an ending to the nominative.',de:'Pronomen haben eigene Formen. Hänge nicht einfach mechanisch eine Endung an den Nominativ an.'}
+],
+pluralRules:[
+ {fi:'talo → taloja · kirja → kirjoja',es:'Final frecuente -ja/-jä. A veces cambia la raíz: kirja → kirjoja. La armonía vocálica sigue aplicándose.',en:'A common ending is -ja/-jä. The stem sometimes changes: kirja → kirjoja. Vowel harmony still applies.',de:'Eine häufige Endung ist -ja/-jä. Manchmal ändert sich der Stamm: kirja → kirjoja. Die Vokalharmonie gilt weiterhin.'},
+ {fi:'kivi → kiviä · ystävä → ystäviä',es:'Otro patrón frecuente es -ia/-iä. Se usa una vocal armónica y, a menudo, la raíz plural cambia.',en:'Another common pattern is -ia/-iä. Choose the harmonious vowel; the plural stem often changes.',de:'Ein weiteres häufiges Muster ist -ia/-iä. Wähle den harmonierenden Vokal; oft ändert sich der Pluralstamm.'},
+ {fi:'huone → huoneita · omena → omenoita',es:'En muchas palabras aparece -ita/-itä. La forma plural puede cambiar bastante respecto a la base.',en:'Many words use -ita/-itä. The plural form can differ considerably from the base form.',de:'Viele Wörter verwenden -ita/-itä. Die Pluralform kann sich deutlich von der Grundform unterscheiden.'},
+ {fi:'lapsi → lapsia · hammas → hampaita · maa → maita',es:'Hay cambios de raíz y formas especiales. No existe una única regla que permita adivinar todos los plurales: practica la pareja base → partitivo.',en:'Some forms have stem changes or special patterns. There is no single rule that predicts every plural: practise each base → partitive pair.',de:'Manche Formen haben Stammwechsel oder besondere Muster. Es gibt keine Regel, die jeden Plural vorhersagt: Übe jedes Paar Grundform → Partitiv.'}
+],
+familyLines:[
+ {fi:'Minulla on perhe.',en:'I have a family.',de:'Ich habe eine Familie.',es:'Tengo una familia.',noteEs:'Minulla on significa “tengo”, literalmente “en mí hay”.',noteEn:'Minulla on means “I have”, literally “at me there is”.',noteDe:'Minulla on bedeutet „ich habe“, wörtlich „bei mir ist“.',sc:'vowel'},
+ {fi:'Minun perheessäni on isä, äiti ja yksi sisko.',en:'In my family there are a father, a mother and one sister.',de:'In meiner Familie gibt es einen Vater, eine Mutter und eine Schwester.',es:'En mi familia hay padre, madre y una hermana.',noteEs:'Perheessäni = perheessä (“en la familia”) + -ni (“mi”). También puedes decir: Perheeseeni kuuluu isä, äiti ja sisko.',noteEn:'Perheessäni combines perheessä (“in the family”) + -ni (“my”). You can also say: Perheeseeni kuuluu isä, äiti ja sisko.',noteDe:'Perheessäni verbindet perheessä („in der Familie“) + -ni („mein“). Du kannst auch sagen: Perheeseeni kuuluu isä, äiti ja sisko.',sc:'vowel'},
+ {fi:'Isäni on insinööri, äitini on toimistotyöntekijä ja siskoni on sairaanhoitaja.',en:'My father is an engineer, my mother is an office worker, and my sister is a nurse.',de:'Mein Vater ist Ingenieur, meine Mutter ist Büroangestellte und meine Schwester ist Krankenschwester.',es:'Mi padre es ingeniero, mi madre es oficinista y mi hermana es enfermera.',noteEs:'En finés escrito cuidado, añade el sufijo posesivo -ni: isäni, äitini, siskoni. Minun isä es coloquial; en una redacción escribe isäni o minun isäni.',noteEn:'In careful written Finnish, add the possessive suffix -ni: isäni, äitini, siskoni. Minun isä is colloquial; in a composition write isäni or minun isäni.',noteDe:'In sorgfältigem Schriftfinnisch steht das Possessivsuffix -ni: isäni, äitini, siskoni. Minun isä ist umgangssprachlich; schreibe isäni oder minun isäni.',sc:'vowel'},
+ {fi:'Perheeni asuu Espanjassa, ja he puhuvat espanjaa.',en:'My family lives in Spain, and they speak Spanish.',de:'Meine Familie lebt in Spanien und sie sprechen Spanisch.',es:'Mi familia vive en España y hablan español.',noteEs:'Perheeni es sujeto singular, por eso va asuu. He se refiere a los familiares y lleva puhuvat. Puhua toma el idioma en partitivo: espanjaa.',noteEn:'Perheeni is a singular subject, so use asuu. He refers to the family members, so use puhuvat. Puhua takes the language in the partitive: espanjaa.',noteDe:'Perheeni ist ein Subjekt im Singular, daher asuu. He bezieht sich auf die Familienmitglieder, daher puhuvat. Nach puhua steht die Sprache im Partitiv: espanjaa.',sc:'vowel'},
+ {fi:'Minä rakastan perhettäni.',en:'I love my family.',de:'Ich liebe meine Familie.',es:'Amo a mi familia.',noteEs:'Rakastaa lleva objeto en partitivo: perhe → perhettä. El sufijo -ni se añade después: perhettäni. Para decir “mi familia” en finés cuidado, evita Minä rakastan minun perhettä.',noteEn:'Rakastaa takes a partitive object: perhe → perhettä. Add possessive -ni after the case ending: perhettäni. In careful Finnish, avoid Minä rakastan minun perhettä.',noteDe:'Rakastaa verlangt ein Partitivobjekt: perhe → perhettä. Das Possessivsuffix -ni kommt nach der Kasusendung: perhettäni. Im sorgfältigen Finnisch vermeide Minä rakastan minun perhettä.',sc:'e'},
+ {fi:'He ovat minulle todella tärkeitä.',en:'They are really important to me.',de:'Sie sind mir wirklich wichtig.',es:'Son muy importantes para mí.',noteEs:'Minulle significa “para mí”. Tärkeitä es el partitivo plural de tärkeä; aprende esta forma junto al adjetivo.',noteEn:'Minulle means “to me”. Tärkeitä is the plural partitive of tärkeä; learn this form with the adjective.',noteDe:'Minulle bedeutet „für mich“. Tärkeitä ist der Partitiv Plural von tärkeä; lerne diese Form mit dem Adjektiv.',sc:'vowel'}
+]
+},
+de:{
+ nav:'Aa Partitiv',title:'Der finnische Partitiv',intro:'Lerne, wann der Partitiv verwendet wird, wie man ihn bildet, und übe die richtige Wortform.',
+ lesson:'Regeln und Beispiele',practice:'Üben',mode:'Form',mixed:'Gemischt',singular:'Partitiv Singular',plural:'Partitiv Plural',pattern:'Muster',allPatterns:'Alle Muster',newWord:'Neues Wort →',hint:'Hinweis anzeigen',hideHint:'Hinweis ausblenden',check:'Prüfen',next:'Nächstes Wort →',retry:'Noch einmal versuchen',answer:'Partitivform hier eingeben…',word:'Wort',meaning:'Bedeutung',questionS:'Bilde den Partitiv Singular von',questionP:'Bilde den Partitiv Plural von',score:'Richtig',review:'Zum Wiederholen',source:'Muster',correct:'Richtig!',wrong:'Prüfe die markierte Form. Vergleiche die Zeichen genau.',expected:'Gesuchte Form',empty:'Gib vor dem Prüfen eine Antwort ein.',none:'Für diesen Filter gibt es keine Wörter. Wähle ein anderes Muster.',letters:'Der Korrektor ignoriert Großschreibung und Satzzeichen, aber ä und ö bleiben eigene Buchstaben.',bank:'Wortschatz',showBank:'Alle Wörter und Formen ansehen',base:'Grundform',singularForm:'Singular',pluralForm:'Plural',type:'Formgruppe',usesTitle:'Wann der Partitiv verwendet wird',formsTitle:'Bildung des Singulars',pluralTitle:'Pluralformen',familyTitle:'In einer Familienbeschreibung',familyNote:'Schreibe in einer Prüfung sorgfältiges Finnisch. Perheessäni heißt „in meiner Familie“; perheeseeni kuuluu heißt „zu meiner Familie gehören“. Standardformen mit Possessivsuffix: perheeni, isäni, äitini und siskoni. Rakastaa verlangt ein Partitivobjekt; perhettäni verbindet perhettä + Possessivsuffix -ni. Wenn der Kontext klar ist, kannst du auch Rakastan perhettä sagen. Vermeide Minä rakastan minun perhettä in formellen Texten.',introUses:[
+ {fi:'Juon kahvia ja syön leipää.',es:'Para comida o bebida sin cantidad exacta: “bebo algo de café y como algo de pan”.',en:'For food or drink with no exact amount: “I drink some coffee and eat some bread”.',de:'Bei einer unbestimmten Menge von Essen oder Trinken: „Ich trinke etwas Kaffee und esse etwas Brot.“'},
+ {fi:'Luen kirjaa.',es:'Objeto de una acción en curso o sin resultado delimitado: estoy leyendo un libro, sin decir que lo termino.',en:'Object of an ongoing or unbounded action: I am reading a book, without saying I finish it.',de:'Objekt einer laufenden oder nicht abgeschlossenen Handlung: Ich lese gerade ein Buch, ohne zu sagen, dass ich es beende.'},
+ {fi:'En juo maitoa.',es:'En una oración negativa, el objeto va en partitivo: no bebo leche.',en:'In a negative sentence, the object takes the partitive: I do not drink milk.',de:'In einem verneinten Satz steht das Objekt im Partitiv: Ich trinke keine Milch.'},
+ {fi:'Kolme omenaa. Pöydällä on omenoita.',es:'Después de números mayores que uno: kolme omenaa. También para una cantidad no especificada: hay manzanas sobre la mesa.',en:'After numbers greater than one: kolme omenaa. It also expresses an unspecified quantity: there are some apples on the table.',de:'Nach Zahlen größer als eins: kolme omenaa. Auch bei einer unbestimmten Menge: Auf dem Tisch liegen Äpfel.'},
+ {fi:'Puhumme espanjaa. Rakastan perhettäni.',es:'Algunos verbos rigen partitivo, como puhua (hablar) y rakastaa (amar). Aprende el caso junto con cada verbo.',en:'Some verbs take a partitive object, including puhua (speak) and rakastaa (love). Learn the case with each verb.',de:'Einige Verben verlangen ein Partitivobjekt, darunter puhua (sprechen) und rakastaa (lieben). Lerne den Kasus mit dem Verb.'},
+ {fi:'Hyvää päivää! He ovat minulle todella tärkeitä.',es:'También aparece en expresiones fijas y en algunos atributos: hyvää päivää; tärkeitä es el plural partitivo de tärkeä.',en:'It also appears in fixed expressions and some predicates: hyvää päivää; tärkeitä is the plural partitive of tärkeä.',de:'Es steht auch in festen Wendungen und bestimmten Prädikativen: hyvää päivää; tärkeitä ist der Partitiv Plural von tärkeä.'}
+],
+singularRules:[
+ {fi:'talo → taloa · pöytä → pöytää',es:'Añade -a/-ä tras una vocal. La armonía vocálica decide la vocal final: a, o, u favorecen a; ä, ö, y favorecen ä. Si solo hay e/i, aprende la armonía de la palabra.',en:'Add -a/-ä after a vowel. Vowel harmony selects the ending: a, o, u favour a; ä, ö, y favour ä. With only e/i, learn the word’s harmony.',de:'Nach einem Vokal kommt -a/-ä. Die Vokalharmonie bestimmt den Endvokal: a, o, u begünstigen a; ä, ö, y begünstigen ä. Bei nur e/i lernt man die Vokalharmonie des Wortes.'},
+ {fi:'avain → avainta · mies → miestä · maa → maata',es:'Añade normalmente -ta/-tä tras consonante o vocal doble. Algunas raíces cambian; conserva la forma fuerte en patrones como kuppi → kuppia.',en:'Usually add -ta/-tä after a consonant or two vowels. Some stems change; keep the strong grade in patterns such as kuppi → kuppia.',de:'Nach einem Konsonanten oder zwei Vokalen folgt meist -ta/-tä. Manche Stämme ändern sich; bei Mustern wie kuppi → kuppia bleibt die starke Stufe.'},
+ {fi:'huone → huonetta · perhe → perhettä',es:'Las palabras acabadas en -e suelen formar el singular con -tta/-ttä.',en:'Words ending in -e commonly form the singular with -tta/-ttä.',de:'Wörter auf -e bilden den Singular häufig mit -tta/-ttä.'},
+ {fi:'nainen → naista · suomalainen → suomalaista',es:'En muchas palabras acabadas en -nen, cambia -nen por -s- y añade -ta/-tä: -nen → -sta/-stä.',en:'In many words ending in -nen, replace -nen with -s- and add -ta/-tä: -nen → -sta/-stä.',de:'Bei vielen Wörtern auf -nen wird -nen durch -s- ersetzt und -ta/-tä angefügt: -nen → -sta/-stä.'},
+ {fi:'kahvi → kahvia · nimi → nimeä · vesi → vettä',es:'Las palabras en -i pertenecen a varias familias. Algunas mantienen la raíz y toman -a/-ä; otras cambian la raíz. Aprende cada palabra con su partitivo.',en:'Words ending in -i belong to several groups. Some keep the stem and take -a/-ä; others change the stem. Learn each word with its partitive.',de:'Wörter auf -i gehören zu mehreren Gruppen. Manche behalten den Stamm und nehmen -a/-ä; andere ändern den Stamm. Lerne jedes Wort mit seinem Partitiv.'},
+ {fi:'minä → minua · sinä → sinua · hän → häntä',es:'Los pronombres tienen formas propias: no se forman añadiendo mecánicamente una terminación al nominativo.',en:'Pronouns have their own forms; do not make them by mechanically adding an ending to the nominative.',de:'Pronomen haben eigene Formen. Hänge nicht einfach mechanisch eine Endung an den Nominativ an.'}
+],
+pluralRules:[
+ {fi:'talo → taloja · kirja → kirjoja',es:'Final frecuente -ja/-jä. A veces cambia la raíz: kirja → kirjoja. La armonía vocálica sigue aplicándose.',en:'A common ending is -ja/-jä. The stem sometimes changes: kirja → kirjoja. Vowel harmony still applies.',de:'Eine häufige Endung ist -ja/-jä. Manchmal ändert sich der Stamm: kirja → kirjoja. Die Vokalharmonie gilt weiterhin.'},
+ {fi:'kivi → kiviä · ystävä → ystäviä',es:'Otro patrón frecuente es -ia/-iä. Se usa una vocal armónica y, a menudo, la raíz plural cambia.',en:'Another common pattern is -ia/-iä. Choose the harmonious vowel; the plural stem often changes.',de:'Ein weiteres häufiges Muster ist -ia/-iä. Wähle den harmonierenden Vokal; oft ändert sich der Pluralstamm.'},
+ {fi:'huone → huoneita · omena → omenoita',es:'En muchas palabras aparece -ita/-itä. La forma plural puede cambiar bastante respecto a la base.',en:'Many words use -ita/-itä. The plural form can differ considerably from the base form.',de:'Viele Wörter verwenden -ita/-itä. Die Pluralform kann sich deutlich von der Grundform unterscheiden.'},
+ {fi:'lapsi → lapsia · hammas → hampaita · maa → maita',es:'Hay cambios de raíz y formas especiales. No existe una única regla que permita adivinar todos los plurales: practica la pareja base → partitivo.',en:'Some forms have stem changes or special patterns. There is no single rule that predicts every plural: practise each base → partitive pair.',de:'Manche Formen haben Stammwechsel oder besondere Muster. Es gibt keine Regel, die jeden Plural vorhersagt: Übe jedes Paar Grundform → Partitiv.'}
+],
+familyLines:[
+ {fi:'Minulla on perhe.',en:'I have a family.',de:'Ich habe eine Familie.',es:'Tengo una familia.',noteEs:'Minulla on significa “tengo”, literalmente “en mí hay”.',noteEn:'Minulla on means “I have”, literally “at me there is”.',noteDe:'Minulla on bedeutet „ich habe“, wörtlich „bei mir ist“.',sc:'vowel'},
+ {fi:'Minun perheessäni on isä, äiti ja yksi sisko.',en:'In my family there are a father, a mother and one sister.',de:'In meiner Familie gibt es einen Vater, eine Mutter und eine Schwester.',es:'En mi familia hay padre, madre y una hermana.',noteEs:'Perheessäni = perheessä (“en la familia”) + -ni (“mi”). También puedes decir: Perheeseeni kuuluu isä, äiti ja sisko.',noteEn:'Perheessäni combines perheessä (“in the family”) + -ni (“my”). You can also say: Perheeseeni kuuluu isä, äiti ja sisko.',noteDe:'Perheessäni verbindet perheessä („in der Familie“) + -ni („mein“). Du kannst auch sagen: Perheeseeni kuuluu isä, äiti ja sisko.',sc:'vowel'},
+ {fi:'Isäni on insinööri, äitini on toimistotyöntekijä ja siskoni on sairaanhoitaja.',en:'My father is an engineer, my mother is an office worker, and my sister is a nurse.',de:'Mein Vater ist Ingenieur, meine Mutter ist Büroangestellte und meine Schwester ist Krankenschwester.',es:'Mi padre es ingeniero, mi madre es oficinista y mi hermana es enfermera.',noteEs:'En finés escrito cuidado, añade el sufijo posesivo -ni: isäni, äitini, siskoni. Minun isä es coloquial; en una redacción escribe isäni o minun isäni.',noteEn:'In careful written Finnish, add the possessive suffix -ni: isäni, äitini, siskoni. Minun isä is colloquial; in a composition write isäni or minun isäni.',noteDe:'In sorgfältigem Schriftfinnisch steht das Possessivsuffix -ni: isäni, äitini, siskoni. Minun isä ist umgangssprachlich; schreibe isäni oder minun isäni.',sc:'vowel'},
+ {fi:'Perheeni asuu Espanjassa, ja he puhuvat espanjaa.',en:'My family lives in Spain, and they speak Spanish.',de:'Meine Familie lebt in Spanien und sie sprechen Spanisch.',es:'Mi familia vive en España y hablan español.',noteEs:'Perheeni es sujeto singular, por eso va asuu. He se refiere a los familiares y lleva puhuvat. Puhua toma el idioma en partitivo: espanjaa.',noteEn:'Perheeni is a singular subject, so use asuu. He refers to the family members, so use puhuvat. Puhua takes the language in the partitive: espanjaa.',noteDe:'Perheeni ist ein Subjekt im Singular, daher asuu. He bezieht sich auf die Familienmitglieder, daher puhuvat. Nach puhua steht die Sprache im Partitiv: espanjaa.',sc:'vowel'},
+ {fi:'Minä rakastan perhettäni.',en:'I love my family.',de:'Ich liebe meine Familie.',es:'Amo a mi familia.',noteEs:'Rakastaa lleva objeto en partitivo: perhe → perhettä. El sufijo -ni se añade después: perhettäni. Para decir “mi familia” en finés cuidado, evita Minä rakastan minun perhettä.',noteEn:'Rakastaa takes a partitive object: perhe → perhettä. Add possessive -ni after the case ending: perhettäni. In careful Finnish, avoid Minä rakastan minun perhettä.',noteDe:'Rakastaa verlangt ein Partitivobjekt: perhe → perhettä. Das Possessivsuffix -ni kommt nach der Kasusendung: perhettäni. Im sorgfältigen Finnisch vermeide Minä rakastan minun perhettä.',sc:'e'},
+ {fi:'He ovat minulle todella tärkeitä.',en:'They are really important to me.',de:'Sie sind mir wirklich wichtig.',es:'Son muy importantes para mí.',noteEs:'Minulle significa “para mí”. Tärkeitä es el partitivo plural de tärkeä; aprende esta forma junto al adjetivo.',noteEn:'Minulle means “to me”. Tärkeitä is the plural partitive of tärkeä; learn this form with the adjective.',noteDe:'Minulle bedeutet „für mich“. Tärkeitä ist der Partitiv Plural von tärkeä; lerne diese Form mit dem Adjektiv.',sc:'vowel'}
+]
+}
+};
+const PATTERN_LABELS={
+es:{'s-vowel':'Singular · vocal -a/-ä','s-consonant':'Singular · consonante -ta/-tä','s-e':'Singular · final -e -tta/-ttä','s-nen':'Singular · final -nen -sta/-stä','s-i-vowel':'Singular · palabras en -i con raíz estable','s-i-stem':'Singular · -i con cambio de raíz','s-long':'Singular · vocal doble -ta/-tä','s-pronoun':'Partitivo singular de pronombres','p-ja':'Plural · -ja/-jä','p-ia':'Plural · -ia/-iä','p-ita':'Plural · -ita/-itä','p-special':'Plural · formas especiales','p-pronoun':'Partitivo plural de pronombres'},
+en:{'s-vowel':'Singular · vowel -a/-ä','s-consonant':'Singular · consonant -ta/-tä','s-e':'Singular · final -e -tta/-ttä','s-nen':'Singular · final -nen -sta/-stä','s-i-vowel':'Singular · -i words, stable stem','s-i-stem':'Singular · -i with stem change','s-long':'Singular · double vowel -ta/-tä','s-pronoun':'Singular partitive pronouns','p-ja':'Plural · -ja/-jä','p-ia':'Plural · -ia/-iä','p-ita':'Plural · -ita/-itä','p-special':'Plural · special forms','p-pronoun':'Plural partitive pronouns'},
+de:{'s-vowel':'Singular · Vokal -a/-ä','s-consonant':'Singular · Konsonant -ta/-tä','s-e':'Singular · Endung -e -tta/-ttä','s-nen':'Singular · Endung -nen -sta/-stä','s-i-vowel':'Singular · -i-Wörter, stabiler Stamm','s-i-stem':'Singular · -i mit Stammwechsel','s-long':'Singular · Doppelvokal -ta/-tä','s-pronoun':'Partitiv Singular der Pronomen','p-ja':'Plural · -ja/-jä','p-ia':'Plural · -ia/-iä','p-ita':'Plural · -ita/-itä','p-special':'Plural · Sonderformen','p-pronoun':'Partitiv Plural der Pronomen'}
+};
+let language='es',exerciseMode='mixed',pattern='all',current=null,typed='',checked=false,hintOpen=false,message='';
+const nav=document.getElementById('nav');
+if(nav&&!nav.querySelector('[data-page="partitivo"]')){const b=document.createElement('button');b.type='button';b.dataset.page='partitivo';b.textContent='Aa Partitivo';const before=nav.querySelector('[data-page="conjugar"]');if(before)nav.insertBefore(b,before);else nav.appendChild(b)}
+const main=document.querySelector('main.main')||document.querySelector('main');
+if(main&&!document.getElementById('partitivo'))main.insertAdjacentHTML('beforeend','<section class="page" id="partitivo"></section>');
+function getLanguage(){const s=document.getElementById('uilang')?.value;return T[s]?s:(T[localStorage.getItem('suomi15_lang')]?localStorage.getItem('suomi15_lang'):'es')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function norm(s){return String(s??'').normalize('NFC').toLocaleLowerCase('fi').trim().replace(/[.,!?;:¿¡]/g,'').replace(/\s+/g,' ')}
+function diff(a,b){
+ const x=[...norm(a)],y=[...norm(b)],d=Array.from({length:x.length+1},function(){return Array(y.length+1).fill(0)});
+ for(let i=x.length;i>=0;i--)d[i][y.length]=x.length-i;
+ for(let j=y.length;j>=0;j--)d[x.length][j]=y.length-j;
+ for(let i=x.length-1;i>=0;i--)for(let j=y.length-1;j>=0;j--)d[i][j]=x[i]===y[j]?d[i+1][j+1]:1+Math.min(d[i+1][j+1],d[i+1][j],d[i][j+1]);
+ let left='',right='',i=0,j=0;const ch=function(c){return c===' '?'&nbsp;':esc(c)};
+ while(i<x.length||j<y.length){
+  if(i<x.length&&j<y.length&&x[i]===y[j]){left+='<span class="pt-same">'+ch(x[i])+'</span>';right+='<span class="pt-same">'+ch(y[j])+'</span>';i++;j++;continue}
+  if(i<x.length&&j<y.length&&d[i][j]===1+d[i+1][j+1]){left+='<span class="pt-wrong">'+ch(x[i])+'</span>';right+='<span class="pt-wrong">'+ch(y[j])+'</span>';i++;j++;continue}
+  if(i<x.length&&d[i][j]===1+d[i+1][j]){left+='<span class="pt-wrong">'+ch(x[i])+'</span>';right+='<span class="pt-missing">□</span>';i++;continue}
+  left+='<span class="pt-missing">□</span>';right+='<span class="pt-wrong">'+ch(y[j])+'</span>';j++
+ }
+ return {left:left||'<span class="pt-missing">□</span>',right:right||'<span class="pt-same">∅</span>'}
+}
+function ruleText(item,caseMode,l){const key=caseMode==='s'?'s-'+item.sc:'p-'+item.pc,all={es:{'s-vowel':'Añade -a/-ä según la armonía vocálica.','s-consonant':'Añade normalmente -ta/-tä a la raíz consonántica.','s-e':'Las palabras acabadas en -e suelen tomar -tta/-ttä.','s-nen':'En muchas palabras -nen cambia a -s-: -nen → -sta/-stä.','s-i-vowel':'Esta palabra en -i conserva la raíz y toma -a/-ä.','s-i-stem':'Esta palabra en -i cambia la raíz; aprende su forma: '+item.fi+' → '+item.s+'.','s-long':'Tras vocal doble se usa normalmente -ta/-tä.','s-pronoun':'Es una forma propia del pronombre; memorízala junto a su nominativo.','p-ja':'Usa la forma plural de la raíz y termina en -ja/-jä.','p-ia':'La forma plural termina en -ia/-iä; observa la armonía vocálica.','p-ita':'La forma plural termina en -ita/-itä.','p-special':'Esta palabra tiene un cambio de raíz o una forma plural especial; memorízala como pareja.','p-pronoun':'Es una forma propia del pronombre plural.'},en:{'s-vowel':'Add -a/-ä according to vowel harmony.','s-consonant':'Usually add -ta/-tä to the consonant stem.','s-e':'Words ending in -e commonly take -tta/-ttä.','s-nen':'In many words, -nen changes to -s-: -nen → -sta/-stä.','s-i-vowel':'This -i word keeps its stem and takes -a/-ä.','s-i-stem':'This -i word changes its stem; learn the form: '+item.fi+' → '+item.s+'.','s-long':'After a double vowel, -ta/-tä is commonly used.','s-pronoun':'This is a special pronoun form; learn it with its nominative.','p-ja':'Use the plural stem and end in -ja/-jä.','p-ia':'The plural form ends in -ia/-iä; follow vowel harmony.','p-ita':'The plural form ends in -ita/-itä.','p-special':'This word has a stem change or special plural form; learn the pair.','p-pronoun':'This is a special plural pronoun form.'},de:{'s-vowel':'Füge je nach Vokalharmonie -a/-ä an.','s-consonant':'Füge meist -ta/-tä an den Konsonantenstamm an.','s-e':'Wörter auf -e erhalten häufig -tta/-ttä.','s-nen':'Bei vielen Wörtern wird -nen zu -s-: -nen → -sta/-stä.','s-i-vowel':'Dieses -i-Wort behält den Stamm und erhält -a/-ä.','s-i-stem':'Dieses -i-Wort ändert den Stamm; lerne die Form: '+item.fi+' → '+item.s+'.','s-long':'Nach einem Doppelvokal folgt häufig -ta/-tä.','s-pronoun':'Dies ist eine eigene Pronomenform; lerne sie mit dem Nominativ.','p-ja':'Verwende den Pluralstamm mit der Endung -ja/-jä.','p-ia':'Die Pluralform endet auf -ia/-iä; beachte die Vokalharmonie.','p-ita':'Die Pluralform endet auf -ita/-itä.','p-special':'Dieses Wort hat einen Stammwechsel oder eine Sonderform; lerne das Paar.','p-pronoun':'Dies ist eine eigene Partitivform des Pluralpronomens.'}};return (all[l]||all.es)[key]||''}
+function optionsForMode(){
+ const l=language,ids=PATTERN_IDS.filter(function(id){return exerciseMode==='mixed'||id.charAt(0)===(exerciseMode==='singular'?'s':'p')});
+ return '<option value="all">'+T[l].allPatterns+'</option>'+ids.map(function(id){return '<option value="'+id+'" '+(pattern===id?'selected':'')+'>'+PATTERN_LABELS[l][id]+'</option>'}).join('')
+}
+function modeOptions(){const l=language;return [['mixed',T[l].mixed],['singular',T[l].singular],['plural',T[l].plural]].map(function(x){return '<option value="'+x[0]+'" '+(exerciseMode===x[0]?'selected':'')+'>'+x[1]+'</option>'}).join('')}
+function available(){
+ const forced=pattern==='all'?null:pattern.charAt(0)==='s'?'s':'p',target=exerciseMode==='mixed'?forced:exerciseMode==='singular'?'s':'p';
+ if((exerciseMode==='singular'&&forced==='p')||(exerciseMode==='plural'&&forced==='s'))return [];
+ return WORDS.filter(function(w){if(target){if(!w[target])return false;if(pattern!=='all'&&w[target==='s'?'sc':'pc']!==pattern.slice(2))return false;return true}return !!(w.s||w.p)})
+}
+function escapeBank(){const l=language;return WORDS.map(function(w){return '<tr><td lang="fi">'+esc(w.fi)+'</td><td>'+esc(w[l])+'</td><td lang="fi">'+esc(w.s||'—')+'</td><td lang="fi">'+esc(w.p||'—')+'</td><td>'+esc(w.sc?PATTERN_LABELS[l]['s-'+w.sc]:(PATTERN_LABELS[l]['p-'+w.pc]||''))+'</td></tr>'}).join('')}
+function usageHtml(){const l=language;return T[l].introUses.map(function(x){return '<article class="pt-use"><b lang="fi">'+esc(x.fi)+'</b><p>'+esc(x[l])+'</p></article>'}).join('')}
+function rulesHtml(list){const l=language;return list.map(function(x){return '<article class="pt-rule"><b lang="fi">'+esc(x.fi)+'</b><p>'+esc(x[l])+'</p></article>'}).join('')}
+function familyHtml(){const l=language;return T[l].familyLines.map(function(x){return '<article class="pt-family"><b lang="fi">'+esc(x.fi)+'</b><span>'+esc(x[l])+'</span><details><summary>'+({es:'Explicación',en:'Explanation',de:'Erklärung'})[l]+'</summary><p>'+esc(l==='es'?x.noteEs:l==='en'?x.noteEn:x.noteDe)+'</p></details></article>'}).join('')}
+function render(preserveInput){
+ language=getLanguage();
+ const liveInput=document.getElementById('ptAnswer');if(preserveInput!==false&&current&&!checked&&liveInput)typed=liveInput.value;
+ const section=document.getElementById('partitivo');if(!section)return;
+ const l=language,t=T[l],modeLabel=exerciseMode==='singular'?t.singular:exerciseMode==='plural'?t.plural:t.mixed;
+ let question='';
+ if(current){
+  const meaning=current.w[l],form=current.caseMode==='s'?current.w.s:current.w.p;
+  const ask=current.caseMode==='s'?t.questionS:t.questionP;
+  let feedback='';
+  if(checked){
+   const r=diff(typed,form);
+   if(norm(typed)===norm(form))feedback='<div class="pt-feedback pt-good"><b>✓ '+t.correct+'</b><p lang="fi">'+esc(current.w.fi)+' → '+esc(form)+'</p><p>'+esc(ruleText(current.w,current.caseMode,l))+'</p><button class="btn" onclick="window.suomiPartitiveNext()">'+t.next+'</button></div>';
+   else feedback='<div class="pt-feedback pt-bad"><b>✗ '+t.wrong+'</b><div class="pt-diff"><div><span class="sub">'+({es:'Tu respuesta',en:'Your answer',de:'Deine Antwort'})[l]+'</span><p>'+r.left+'</p></div><div><span class="sub">'+t.expected+'</span><p>'+r.right+'</p></div></div><p><b>'+t.expected+':</b> <span lang="fi">'+esc(form)+'</span></p><p>'+esc(ruleText(current.w,current.caseMode,l))+'</p><button class="btn" onclick="window.suomiPartitiveRetry()">'+t.retry+'</button><button class="btn primary" onclick="window.suomiPartitiveNext()">'+t.next+'</button></div>';
+  }
+  const hint=hintOpen?'<div class="pt-hint">'+esc(ruleText(current.w,current.caseMode,l))+'<br><span lang="fi">'+esc(current.w.fi)+' → '+esc(form)+'</span></div>':'';
+  question='<div class="card pt-question"><div class="head"><div><span class="eyebrow">'+esc(modeLabel)+'</span><h2>'+esc(ask)+'…</h2></div><span class="sub">'+t.score+': '+(typeof S!=='undefined'?(Number(S.partitiveCorrect)||0)+' / '+(Number(S.partitiveAnswers)||0):'0 / 0')+'</span></div><div class="pt-word" lang="fi">'+esc(current.w.fi)+'</div><p class="pt-meaning">'+esc(t.meaning)+': '+esc(meaning)+'</p><div class="controls"><button class="btn" onclick="window.suomiPartitiveHint()">'+(hintOpen?t.hideHint:t.hint)+'</button></div>'+hint+'<div class="controls pt-answerRow"><label class="sr-only" for="ptAnswer">'+esc(ask)+' '+esc(current.w.fi)+'</label><input id="ptAnswer" class="search pt-answer" lang="fi" placeholder="'+esc(t.answer)+'" value="'+esc(typed)+'" '+(checked?'disabled':'')+'><button class="btn primary" onclick="window.suomiPartitiveCheck()" '+(checked?'disabled':'')+'>'+t.check+'</button><button class="btn" onclick="window.suomiPartitiveNext()">'+t.next+'</button></div><p class="pt-letter-note">'+t.letters+'</p>'+(message?'<p class="feedback no">'+esc(message)+'</p>':'')+feedback+'</div>';
+ }else question='<div class="card pt-question"><h2>'+t.newWord+'</h2><p>'+t.intro+'</p>'+(message?'<p class="feedback no">'+esc(message)+'</p>':'')+'</div>';
+ const rows=escapeBank(),total=typeof S!=='undefined'?Number(S.partitiveAnswers)||0:0,correct=typeof S!=='undefined'?Number(S.partitiveCorrect)||0:0,review=typeof S!=='undefined'?(S.wrong||[]).filter(function(x){return x.studyType==='partitive'}).length:0,pct=total?Math.round(correct/total*100):0;
+ section.innerHTML='<p class="intro">'+t.intro+'</p><div class="controls pt-tabs"><button class="btn '+(view==='lesson'?'primary':'')+'" onclick="window.suomiPartitiveView(\'lesson\')">'+t.lesson+'</button><button class="btn '+(view==='practice'?'primary':'')+'" onclick="window.suomiPartitiveView(\'practice\')">'+t.practice+'</button></div>'+ (view==='practice'?'<div class="controls pt-filters"><label>'+t.mode+' <select class="select" onchange="window.suomiPartitiveMode(this.value)">'+modeOptions()+'</select></label><label>'+t.pattern+' <select class="select" onchange="window.suomiPartitivePattern(this.value)">'+optionsForMode()+'</select></label><button class="btn primary" onclick="window.suomiPartitiveNext()">'+t.newWord+'</button><span class="sub">'+t.score+': '+correct+' / '+total+' · '+pct+'% · '+t.review+': '+review+'</span></div>'+question:'')+ (view==='lesson'?'<div class="pt-guide"><div class="card"><h2>'+t.usesTitle+'</h2><div class="pt-grid">'+usageHtml()+'</div></div><div class="card"><h2>'+t.formsTitle+'</h2><div class="pt-grid">'+rulesHtml(t.singularRules)+'</div></div><div class="card"><h2>'+t.pluralTitle+'</h2><p class="sub">'+({es:'Los plurales usan una raíz plural y varias terminaciones frecuentes; aprende también los cambios de raíz.',en:'Plural forms use a plural stem and several common endings; learn the stem changes too.',de:'Pluralformen verwenden einen Pluralstamm und mehrere häufige Endungen; lerne auch die Stammwechsel.'})[l]+'</p><div class="pt-grid">'+rulesHtml(t.pluralRules)+'</div></div><div class="card"><h2>'+t.familyTitle+'</h2><div class="pt-familyList">'+familyHtml()+'</div><p class="pt-family-note">'+esc(t.familyNote)+'</p></div></div>':'')+'<details class="card pt-bank"><summary><b>'+t.bank+' · '+WORDS.length+'</b><span class="sub"> — '+t.showBank+'</span></summary><div class="tablewrap"><table class="table"><thead><tr><th lang="fi">'+t.base+'</th><th>'+t.meaning+'</th><th>'+t.singularForm+'</th><th>'+t.pluralForm+'</th><th>'+t.type+'</th></tr></thead><tbody>'+rows+'</tbody></table></div></details>';
+ const title=document.getElementById('title');if(title&&document.querySelector('.nav button.on')?.dataset.page==='partitivo')title.textContent=t.title;
+}
+let view='lesson';
+function setView(v){view=v==='practice'?'practice':'lesson';render()}
+function setMode(v){if(!['mixed','singular','plural'].includes(v))return;exerciseMode=v;if(pattern!=='all'&&((v==='singular'&&pattern.charAt(0)==='p')||(v==='plural'&&pattern.charAt(0)==='s')))pattern='all';current=null;typed='';checked=false;hintOpen=false;render()}
+function setPattern(v){if(v!=='all'&&PATTERN_IDS.indexOf(v)<0)return;pattern=v;current=null;typed='';checked=false;hintOpen=false;render()}
+function next(){
+ language=getLanguage();const found=available();
+ if(!found.length){current=null;message=T[language].none;render();return}
+ let target=pattern==='all'?null:pattern.charAt(0)==='s'?'s':'p';if(!target&&exerciseMode!=='mixed')target=exerciseMode==='singular'?'s':'p';
+ const w=found[Math.floor(Math.random()*found.length)];if(!target){const cases=[];if(w.s)cases.push('s');if(w.p)cases.push('p');target=cases[Math.floor(Math.random()*cases.length)]}
+ current={w:w,caseMode:target};typed='';checked=false;hintOpen=false;message='';view='practice';render(false)
+}
+function retry(){if(!current)return;typed='';checked=false;hintOpen=true;render(false)}
+function toggleHint(){hintOpen=!hintOpen;render()}
+function check(){
+ const input=document.getElementById('ptAnswer');if(input)typed=input.value;language=getLanguage();
+ if(!current){next();return}
+ if(!norm(typed)){message=T[language].empty;render();return}
+ message='';checked=true;const expected=current.caseMode==='s'?current.w.s:current.w.p,ok=norm(typed)===norm(expected),l=language,t=T[l],prompt=(current.caseMode==='s'?t.questionS:t.questionP)+' '+current.w.fi,why=ruleText(current.w,current.caseMode,l);
+ if(typeof S!=='undefined'){
+  S.partitiveAnswers=(Number(S.partitiveAnswers)||0)+1;if(ok)S.partitiveCorrect=(Number(S.partitiveCorrect)||0)+1;S.answers=(Number(S.answers)||0)+1;if(ok)S.correct=(Number(S.correct)||0)+1;
+  S.wrong=S.wrong||[];const match=function(x){return x.type==='question'&&x.studyType==='partitive'&&x.p===prompt};
+  if(ok)S.wrong=S.wrong.filter(function(x){return !match(x)});else{const entry={type:'question',studyType:'partitive',p:prompt,c:expected,a:typed,why:why},old=S.wrong.find(match);if(old)Object.assign(old,entry);else S.wrong.push(entry)}
+  if(typeof window.updateScore==='function')window.updateScore('Partitivo',ok?1:0,1,'Partitivo');else if(typeof window.save==='function')window.save()
+ }
+ render()
+}
+function labels(){
+ language=getLanguage();const button=nav?.querySelector('[data-page="partitivo"]');if(button)button.textContent=T[language].nav;
+ if(document.querySelector('.nav button.on')?.dataset.page==='partitivo'){const title=document.getElementById('title');if(title)title.textContent=T[language].title}render()
+}
+window.suomiPartitiveView=setView;window.suomiPartitiveMode=setMode;window.suomiPartitivePattern=setPattern;window.suomiPartitiveNext=next;window.suomiPartitiveRetry=retry;window.suomiPartitiveHint=toggleHint;window.suomiPartitiveCheck=check;
+window.suomiPartitivePractice={wordCount:WORDS.length,languages:Object.keys(T),patterns:PATTERN_IDS,words:WORDS.map(function(w){return Object.assign({},w)}),grade:function(word,caseMode,answer){const w=WORDS.find(function(x){return x.fi===word});if(!w)return {ok:false,expected:null};const expected=caseMode==='plural'?w.p:w.s;return {ok:!!expected&&norm(answer)===norm(expected),expected:expected}},getCurrent:function(){return current?{fi:current.w.fi,caseMode:current.caseMode,expected:current.caseMode==='s'?current.w.s:current.w.p}:null}};
+const oldShow=window.show;if(oldShow&&!oldShow.__suomiPartitiveV1){const wrapped=function(id){const r=oldShow.apply(this,arguments);if(id==='partitivo'){view='lesson';labels()}return r};wrapped.__suomiPartitiveV1=true;window.show=wrapped}
+const oldLanguage=window.setLanguage;if(oldLanguage&&!oldLanguage.__suomiPartitiveV1){const wrapped=function(l){const r=oldLanguage.apply(this,arguments);labels();return r};wrapped.__suomiPartitiveV1=true;window.setLanguage=wrapped;const select=document.getElementById('uilang');if(select)select.onchange=function(){window.setLanguage(select.value)}}
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&document.activeElement?.id==='ptAnswer'&&!checked){e.preventDefault();check()}});
+const style=document.createElement('style');style.textContent='#partitivo .pt-tabs{margin:12px 0}#partitivo .pt-filters{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin:12px 0}#partitivo .pt-filters label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#555}#partitivo .pt-filters .sub{padding:9px 0}#partitivo .pt-guide{display:grid;gap:12px}#partitivo .pt-guide h2{margin-top:0;font-size:18px}#partitivo .pt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}#partitivo .pt-use,#partitivo .pt-rule{border:1px solid #e5e5e5;border-radius:8px;padding:12px}#partitivo .pt-use b,#partitivo .pt-rule b{font-size:15px}#partitivo .pt-use p,#partitivo .pt-rule p{font-size:13px;line-height:1.55;color:#555;margin:8px 0 0}#partitivo .pt-question{margin:12px 0}#partitivo .pt-word{font-size:32px;font-weight:750;margin:22px 0 4px}#partitivo .pt-meaning{color:#555;margin-top:0}#partitivo .pt-answerRow{align-items:center;margin-top:12px}#partitivo .pt-answer{min-width:min(360px,100%);font-family:Arial,sans-serif;font-size:16px}#partitivo .pt-letter-note{font-size:11px;color:#666}#partitivo .pt-hint{margin:10px 0;padding:12px;border-left:3px solid #222;background:#f5f5f5;line-height:1.6}#partitivo .pt-feedback{margin-top:14px;padding:13px;border-radius:8px;border:1px solid #ddd}#partitivo .pt-good{border-color:#51814c;background:#f1f8ef}#partitivo .pt-bad{border-color:#b5574a;background:#fff2f0}#partitivo .pt-diff{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0}#partitivo .pt-diff p{font:20px monospace;letter-spacing:1px;overflow-wrap:anywhere}#partitivo .pt-same{color:#777}#partitivo .pt-wrong,#partitivo .pt-missing{color:#a1271c;background:#ffe1dc;text-decoration:underline;font-weight:bold}#partitivo .pt-familyList{display:grid;gap:7px}#partitivo .pt-family{display:grid;grid-template-columns:minmax(260px,1fr) minmax(180px,0.7fr) minmax(180px,1fr);align-items:start;gap:10px;padding:11px 0;border-bottom:1px solid #eee}#partitivo .pt-family>span{font-size:13px;color:#555}#partitivo .pt-family details summary{cursor:pointer;font-size:12px;font-weight:650}#partitivo .pt-family details p{font-size:12px;line-height:1.5;color:#555}#partitivo .pt-family-note{padding:12px;background:#f5f5f5;border-left:3px solid #222;font-size:13px;line-height:1.6}#partitivo .pt-bank{margin-top:14px}#partitivo .pt-bank summary{cursor:pointer}#partitivo .pt-bank .tablewrap{margin-top:12px}@media(max-width:700px){#partitivo .pt-family{grid-template-columns:1fr}#partitivo .pt-diff{grid-template-columns:1fr}#partitivo .pt-word{font-size:26px}#partitivo .pt-answer{min-width:0;width:100%}}';
+document.head.appendChild(style);
+const t=T[getLanguage()],button=nav?.querySelector('[data-page="partitivo"]');if(button)button.textContent=t.nav;
+if(location.hash==='#partitivo'&&window.show)window.show('partitivo');
+render();
+})();
+</script>
 </body></html>
-
